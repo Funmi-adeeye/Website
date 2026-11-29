@@ -1,0 +1,63 @@
+/* Shared styles for funmilayoadeeye.com */
+:root {
+  --bg: #110E1B;
+  --surface: #1A1628;
+  --surface-2: #221D33;
+  --line: rgba(255,255,255,.09);
+  --text: #F4F1FA;
+  --muted: #A8A2BB;
+  --yellow: #FFC94D;
+  --yellow-soft: #FFE29A;
+  --purple: #8B6CFF;
+  --pink: #FF7AAE;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 700px at 50% -10%, #241B3F 0%, var(--bg) 60%) fixed, var(--bg);
+  color: var(--text);
+  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--yellow-soft); text-underline-offset: 3px; }
+
+/* Header + tabs */
+.site-header { max-width: 960px; margin: 0 auto; padding: 18px 18px 0; }
+.site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.site-brand { font: 700 18px/1.2 "Space Grotesk", Inter, sans-serif; letter-spacing: -.01em; color: var(--text); text-decoration: none; white-space: nowrap; }
+.site-brand span { color: var(--yellow); }
+.site-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -6px; padding: 2px 0; }
+.site-nav::-webkit-scrollbar { display: none; }
+.site-nav a { flex: 0 0 auto; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+.site-nav a:hover { color: var(--text); background: var(--surface-2); }
+.site-nav a.on { color: var(--bg); background: var(--text); }
+@media (max-width: 640px) { .site-header .bar { flex-direction: column; align-items: flex-start; gap: 8px; } .site-nav { width: calc(100% + 12px); } }
+
+/* Page layout */
+.page { max-width: 760px; margin: 0 auto; padding: 36px 18px 64px; }
+.page h1, .page h2, .page h3 { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -.02em; }
+.page h1 { font-size: clamp(34px, 8vw, 52px); line-height: 1.05; margin: 0 0 14px; }
+.page h2 { font-size: 24px; margin: 36px 0 12px; }
+.page h3 { font-size: 19px; margin: 0 0 6px; }
+.page .lede { font-size: 18px; color: #D9D4E6; margin: 0 0 24px; max-width: 620px; }
+.page p { margin: 0 0 14px; }
+.kicker { color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+.glow { color: var(--yellow); text-shadow: 0 0 28px rgba(255,201,77,.4); }
+.muted { color: var(--muted); }
+
+.cards { display: grid; gap: 14px; }
+@media (min-width: 640px) { .cards.two { grid-template-columns: 1fr 1fr; } }
+.card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; color: var(--text); text-decoration: none; }
+a.card { transition: border-color .2s, transform .15s; }
+a.card:hover { border-color: rgba(255,201,77,.45); transform: translateY(-2px); }
+.card p { color: #CFC9DD; margin: 0; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; background: rgba(255,201,77,.14); color: var(--yellow-soft); }
+.tag.purple { background: rgba(139,108,255,.18); color: #CFC2FF; }
+.tag.grey { background: var(--surface-2); color: var(--muted); }
+.btn { display: inline-block; border-radius: 999px; padding: 14px 22px; font: 600 16px/1 Inter, sans-serif; text-decoration: none; }
+.btn-primary { background: var(--yellow); color: #1B1405; box-shadow: 0 6px 24px rgba(255,201,77,.25); }
+.btn-ghost { border: 1px solid var(--line); color: var(--text); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 8px; }
+.empty { border: 1px dashed rgba(255,255,255,.16); border-radius: 18px; padding: 22px; color: var(--muted); }
+.site-footer { max-width: 760px; margin: 0 auto; padding: 0 18px 40px; color: var(--muted); font-size: 13px; text-align: center; }

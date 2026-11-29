@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21 in 21 · Funmilayo Adeeye</title>
+<meta name="description" content="21 focused minutes a day, for 21 days, on one goal. Add your piece to the bulb and light it up. Starts December 7.">
+<meta property="og:title" content="21 in 21 · a challenge with Funmilayo Adeeye">
+<meta property="og:description" content="21 focused minutes a day, for 21 days, on one goal. Starts December 7.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#110E1B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='26' r='20' fill='%23FFC94D'/%3E%3Crect x='24' y='46' width='16' height='10' rx='3' fill='%238B6CFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  :root {
+    --bg: #110E1B;
+    --surface: #1A1628;
+    --surface-2: #221D33;
+    --line: rgba(255,255,255,.09);
+    --text: #F4F1FA;
+    --muted: #A8A2BB;
+    --yellow: #FFC94D;
+    --yellow-soft: #FFE29A;
+    --purple: #8B6CFF;
+    --purple-deep: #4A3A8C;
+    --pink: #FF7AAE;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 700px at 50% -10%, #241B3F 0%, var(--bg) 60%) fixed, var(--bg);
+    color: var(--text);
+    font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 18px 56px; }
+  h1, h2, .display { font-family: "Space Grotesk", Inter, system-ui, sans-serif; letter-spacing: -.02em; }
+  .eyebrow { color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+  .eyebrow b { color: var(--yellow); font-weight: 600; }
+  h1 { font-size: clamp(34px, 9vw, 48px); line-height: 1.02; margin: 0 0 12px; }
+  h1 .glow { color: var(--yellow); text-shadow: 0 0 28px rgba(255,201,77,.45); }
+  .lede { color: #D9D4E6; margin: 0 0 22px; font-size: 17px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .clock { display: grid; gap: 6px; margin-bottom: 18px; }
+  .clock .label { color: var(--muted); font-size: 14px; }
+  .clock .digits { font-family: "Space Grotesk", monospace; font-size: clamp(30px, 9vw, 40px); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .clock .digits span.u { color: var(--muted); font-size: .5em; font-weight: 500; margin: 0 6px 0 1px; }
+  .clock .sub { color: var(--muted); font-size: 13px; }
+  .clock .bar { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
+  .clock .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--purple), var(--pink), var(--yellow)); transition: width 1s linear; }
+
+  .btn { appearance: none; border: 0; border-radius: 999px; padding: 14px 20px; font: 600 16px/1 Inter, sans-serif; cursor: pointer; width: 100%; transition: transform .08s ease, opacity .2s; }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--yellow); color: #1B1405; box-shadow: 0 6px 24px rgba(255,201,77,.25); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn[disabled] { opacity: .55; cursor: default; }
+  .linkbtn { background: none; border: 0; color: var(--yellow-soft); font: 500 14px Inter, sans-serif; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Bulb */
+  .bulb-card { padding: 14px 14px 16px; margin-bottom: 18px; }
+  .bulb-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 2px 4px 10px; }
+  .stat { font-size: 14px; color: var(--muted); }
+  .stat b { color: var(--text); font-family: "Space Grotesk", sans-serif; font-size: 18px; }
+  .zoom { display: flex; gap: 6px; }
+  .zoom button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: 600 18px/1 Inter, sans-serif; cursor: pointer; }
+  .bulb-scroll { overflow: auto; border-radius: 14px; -webkit-overflow-scrolling: touch; max-height: 78vh; }
+  .bulb-scroll svg { display: block; width: 100%; height: auto; margin: 0 auto; touch-action: manipulation; }
+  .pc { stroke: rgba(210,200,255,.16); stroke-width: .6; fill: rgba(255,255,255,.015); transition: fill .5s ease, stroke .5s ease; cursor: pointer; }
+  .pc.claimed { fill: rgba(139,108,255,.20); stroke: rgba(170,150,255,.32); }
+  .pc.lit { fill: url(#litGrad); stroke: rgba(255,236,170,.9); filter: url(#glow); }
+  .pc.mine { stroke: var(--pink); stroke-width: 1.6; }
+  .pc.sel { stroke: #fff; stroke-width: 1.6; }
+  .pname { font-family: Inter, sans-serif; font-weight: 600; fill: rgba(235,228,255,.75); pointer-events: none; text-anchor: middle; dominant-baseline: central; }
+  .pname.on { fill: #3A2600; }
+  .info { min-height: 22px; text-align: center; font-size: 14px; color: var(--muted); margin: 10px 4px 2px; }
+  .info b { color: var(--text); }
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; margin: 0 -2px 4px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 8px 14px; font: 500 14px/1 Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+  .tab.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .tab.today:not(.on) { border-color: var(--yellow); color: var(--yellow-soft); }
+  .tab[disabled] { opacity: .35; cursor: default; }
+
+  /* Forms */
+  .panel h2 { font-size: 22px; margin: 0 0 4px; }
+  .panel p.hint { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+  label { display: block; font-size: 14px; font-weight: 500; margin: 0 0 6px; }
+  .field { margin-bottom: 14px; }
+  input, textarea { width: 100%; font: 16px Inter, sans-serif; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none; }
+  input:focus, textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(139,108,255,.25); }
+  textarea { resize: vertical; min-height: 84px; }
+  .count { float: right; color: var(--muted); font-weight: 400; font-size: 12px; }
+  .msg { font-size: 14px; margin: 10px 0 0; min-height: 1em; }
+  .msg.err { color: #FF9C9C; }
+  .msg.ok { color: var(--yellow-soft); }
+  .private { color: var(--muted); font-size: 13px; margin: 12px 0 0; text-align: center; }
+  .code { font-family: "Space Grotesk", monospace; font-size: 30px; font-weight: 700; letter-spacing: 6px; color: var(--yellow); margin: 4px 0; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+  .sep { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+  .done-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,201,77,.12); color: var(--yellow-soft); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+  .hidden { display: none !important; }
+
+  .how { margin-top: 26px; }
+  .how h2 { font-size: 20px; margin: 0 0 12px; }
+  .how ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .how li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; color: #D9D4E6; }
+  .how li span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 14px "Space Grotesk", sans-serif; background: var(--surface-2); color: var(--yellow); border: 1px solid var(--line); }
+  .how li b { color: var(--text); }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 30px; }
+  .preview { background: rgba(255,122,174,.12); color: #FFC2DA; border: 1px solid rgba(255,122,174,.3); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header" data-tab="challenges"></header>
+<main>
+  <div id="previewBanner" class="preview hidden">Preview mode: not connected to the Google Sheet yet. Sign-ups here are pretend.</div>
+
+  <p class="eyebrow">21-day challenge · with <b>Funmilayo Adeeye</b></p>
+  <h1><span class="glow">21</span> in 21</h1>
+  <p class="lede">Pick one goal. Give it 21 focused minutes every day for 21 days. Everyone who joins adds a piece to the bulb, and every day you log your 21 minutes, your piece lights up.</p>
+
+  <section class="card clock" aria-live="polite">
+    <div class="label" id="clockLabel">Challenge starts in</div>
+    <div class="digits" id="clockDigits">--</div>
+    <div class="sub" id="clockSub"></div>
+    <div class="bar"><i id="clockBar"></i></div>
+  </section>
+
+  <section class="card bulb-card">
+    <div class="bulb-top">
+      <div class="stat" id="stat"><b>0</b> joined</div>
+      <div class="zoom" aria-label="Zoom">
+        <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+        <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="bulb-scroll" id="bulbScroll">
+      <svg id="bulb" viewBox="0 0 400 520" role="img" aria-label="A light bulb made of puzzle pieces, one per person in the challenge"></svg>
+    </div>
+    <div class="info" id="info">Tap a piece to see whose it is.</div>
+    <div class="legend">
+      <span><i style="background:var(--yellow)"></i>Lit</span>
+      <span><i style="background:rgba(139,108,255,.45)"></i>Joined, not lit yet</span>
+      <span><i style="border:1.5px solid var(--pink)"></i>You</span>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="card panel" id="joinPanel">
+    <h2>Claim your piece</h2>
+    <p class="hint">Your nickname goes on a piece of the bulb. Every person who joins makes the bulb bigger.</p>
+    <form id="joinForm" novalidate>
+      <div class="field">
+        <label for="nick">Nickname <span class="count" id="nickCount">0/16</span></label>
+        <input id="nick" name="nickname" maxlength="16" autocomplete="nickname" placeholder="What should your piece say?" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+      </div>
+      <div class="field">
+        <label for="goal">The goal you're working towards <span class="count" id="goalCount">0/200</span></label>
+        <textarea id="goal" name="goal" maxlength="200" placeholder="e.g. Finish my portfolio site and send it to 10 companies" required></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit" id="joinBtn">Claim my piece</button>
+      <p class="msg" id="joinMsg"></p>
+    </form>
+    <p class="private">Your email and goal stay private. Only your nickname shows on the bulb.</p>
+    <hr class="sep">
+    <button class="linkbtn" type="button" id="showSignin">Already joined? Check in here</button>
+    <form id="signinForm" class="hidden" novalidate style="margin-top:14px">
+      <div class="field"><label for="siEmail">Email you joined with</label><input id="siEmail" type="email" inputmode="email" autocomplete="email" required></div>
+      <div class="field"><label for="siCode">Check-in code (in your confirmation email)</label><input id="siCode" autocomplete="one-time-code" maxlength="6" style="text-transform:uppercase;letter-spacing:3px" required></div>
+      <div class="row">
+        <button class="btn btn-primary" type="submit" id="siBtn">Continue</button>
+        <button class="btn btn-ghost" type="button" id="resendBtn">Resend my code</button>
+      </div>
+      <p class="msg" id="siMsg"></p>
+    </form>
+  </section>
+
+  <!-- ME -->
+  <section class="card panel hidden" id="mePanel">
+    <div id="welcome" class="hidden">
+      <h2>You're in, <span id="wName"></span>.</h2>
+      <p class="hint" style="margin-bottom:8px">Your piece is lit. A confirmation email is on its way with everything you need.</p>
+      <p style="margin:0;font-size:14px;color:var(--muted)">Your check-in code</p>
+      <div class="code" id="wCode"></div>
+      <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">Screenshot this. You'll need it with your email to check in from another phone.</p>
+      <a id="chatLink" class="btn btn-ghost hidden" style="display:block;text-align:center;text-decoration:none;margin-top:12px" target="_blank" rel="noopener">Join the group chat</a>
+      <hr class="sep">
+    </div>
+
+    <h2 id="ciTitle">Today's check-in</h2>
+    <p class="hint" id="ciHint"></p>
+    <form id="ciForm" class="hidden" novalidate>
+      <div class="field">
+        <label for="ciNote">What did you work on? (optional) <span class="count" id="noteCount">0/280</span></label>
+        <textarea id="ciNote" maxlength="280" placeholder="e.g. Outlined the first 3 sections of my business plan"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit" id="ciBtn">Log today's 21 minutes</button>
+    </form>
+    <div id="ciDone" class="hidden"><span class="done-badge">✦ Today's piece is lit</span></div>
+    <p class="msg" id="ciMsg"></p>
+    <p style="margin:16px 0 0;font-size:13px;color:var(--muted)">Signed in as <b id="meName" style="color:var(--text)"></b>. <button class="linkbtn" type="button" id="signout">Not you?</button></p>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><span>1</span><div><b>Add your piece.</b> Pick a nickname and name the one goal you'll work on for 21 days. Your piece joins the bulb right away.</div></li>
+      <li><span>2</span><div><b>Put in 21 minutes every day.</b> Daily reminders in the group chat and live sessions on Instagram keep you going.</div></li>
+      <li><span>3</span><div><b>Log your 21 minutes before midnight Central.</b> Your piece lights up for that day. Once the clock runs out, that day closes.</div></li>
+    </ol>
+  </section>
+
+  <footer>Starts Monday, December 7 at 12:00 AM Central · Ends Sunday, December 27</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ===== SETTINGS =====
+  var CONFIG = {
+    API_URL: "",                        // paste the Google Apps Script Web app URL here
+    START_MS: Date.UTC(2026, 11, 7, 6), // Mon Dec 7, 2026, 12:00 AM Central (UTC-6)
+    DAYS: 21,
+    MIN_PIECES: 10,                     // the bulb starts with this many pieces; every sign-up after that adds one
+    GROUP_CHAT_URL: ""                  // optional: group chat invite link
+  };
+  var DAY_MS = 86400000;
+  var PREVIEW = !CONFIG.API_URL;
+  var LS_KEY = "21in21.me";
+
+  // ===== STATE =====
+  var st = { participants: [], checkins: {} };
+  var offset = 0;           // server time minus device time
+  var me = loadMe();
+  var view = null;          // "joined" or day number
+  var selectedSlot = null;
+  var zoom = 1;
+  var geo = null;           // bulb geometry
+  var pieceEls = [], nameEls = [];
+
+  // ===== UTIL =====
+  function $(id) { return document.getElementById(id); }
+  function now() { return Date.now() + offset; }
+  function currentDay(t) {
+    if (t < CONFIG.START_MS) return 0;
+    var d = Math.floor((t - CONFIG.START_MS) / DAY_MS) + 1;
+    return d > CONFIG.DAYS ? CONFIG.DAYS + 1 : d;
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function loadMe() { try { return JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { return null; } }
+  function saveMe(v) { me = v; try { v ? localStorage.setItem(LS_KEY, JSON.stringify(v)) : localStorage.removeItem(LS_KEY); } catch (e) {} }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(arr, rnd) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+  function setMsg(el, text, kind) { el.textContent = text || ""; el.className = "msg" + (kind ? " " + kind : ""); }
+
+  // ===== API =====
+  function apiGet() {
+    if (PREVIEW) return Promise.resolve(previewState());
+    return fetch(CONFIG.API_URL + "?action=state&t=" + Date.now(), { redirect: "follow" }).then(function (r) { return r.json(); });
+  }
+  function apiPost(payload) {
+    if (PREVIEW) return Promise.resolve(previewPost(payload));
+    return fetch(CONFIG.API_URL, {
+      method: "POST", redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); });
+  }
+  var NET_ERR = "Couldn't reach the server. Check your connection and try again.";
+
+  // ===== PREVIEW DATA (only when API_URL is empty) =====
+  var pv = null;
+  function previewInit() {
+    var q = new URLSearchParams(location.search);
+    if (q.get("at")) { var t = Date.parse(q.get("at")); if (!isNaN(t)) offset = t - Date.now(); }
+    var names = ["Tolu", "Ada", "Kemi", "Zainab", "Ife", "Chidi", "Bisi", "Amaka", "Seyi", "Nneka", "Dami", "Yemi", "Ngozi", "Femi", "Lola", "Uche", "Temi", "Sade", "Kunle", "Ebun", "Maya", "Jordan", "Priya", "Grace", "Leah", "Sam", "Nia", "Hana", "Rosa", "Zara"];
+    var rnd = mulberry32(42), n = Number(q.get("n") || 150), P = [], C = {};
+    for (var i = 0; i < n; i++) P.push({ s: i, n: names[i % names.length] + (i >= names.length ? Math.floor(i / names.length) + 1 : "") });
+    var day = currentDay(now());
+    for (var d = 1; d <= Math.min(day, CONFIG.DAYS); d++) {
+      C[d] = []; for (var k = 0; k < n; k++) if (rnd() < (d === day ? 0.35 : 0.62)) C[d].push(k);
+    }
+    pv = { participants: P, checkins: C, users: {} };
+  }
+  function previewState() { return { ok: true, now: Date.now() + offset, participants: pv.participants.slice(), checkins: JSON.parse(JSON.stringify(pv.checkins)) }; }
+  function previewPost(b) {
+    var email = String(b.email || "").trim().toLowerCase();
+    if (b.action === "join") {
+      if (pv.users[email]) return { ok: false, message: "This email has already joined. Use \"Already joined?\" below to check in." };
+      var slot = pv.participants.length, code = "PREV" + pad(slot % 100);
+      pv.participants.push({ s: slot, n: String(b.nickname).slice(0, 16) });
+      pv.users[email] = { slot: slot, code: code, nickname: b.nickname };
+      return { ok: true, slot: slot, code: code, nickname: b.nickname };
+    }
+    var u = pv.users[email];
+    if (b.action === "resend") return { ok: true, message: "If that email has joined, your code is on its way." };
+    if (!u || u.code !== String(b.code || "").toUpperCase()) return { ok: false, message: "That email and code do not match." };
+    if (b.action === "verify") return { ok: true, slot: u.slot, nickname: u.nickname };
+    if (b.action === "checkin") {
+      var d = currentDay(now());
+      if (d < 1) return { ok: false, message: "Check-ins open when the challenge starts." };
+      if (d > CONFIG.DAYS) return { ok: false, message: "The challenge has ended." };
+      var list = pv.checkins[d] = pv.checkins[d] || [];
+      if (list.indexOf(u.slot) >= 0) return { ok: true, day: d, slot: u.slot, already: true };
+      list.push(u.slot); return { ok: true, day: d, slot: u.slot };
+    }
+    return { ok: false, message: "Unknown request." };
+  }
+
+  // ===== BULB GEOMETRY =====
+  // The bulb is cut into exactly N pieces of roughly equal area: horizontal bands,
+  // each band split by equal-area cuts, with jigsaw tabs wherever two pieces meet.
+  var GLASS = "M138 420 C138 372 60 310 40 230 A165 165 0 1 1 360 230 C340 310 262 372 262 420 Z";
+  var TOP = 25.5, BOT = 420;
+  function bez(p0, p1, p2, p3, t) { var u = 1 - t; return [u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]; }
+  function glassPolygon() {
+    var pts = [], i;
+    for (i = 0; i <= 40; i++) pts.push(bez([138, 420], [138, 372], [60, 310], [40, 230], i / 40));
+    var a0 = Math.atan2(40, -160), a1 = Math.atan2(40, 160) + 2 * Math.PI;
+    for (i = 1; i < 120; i++) { var a = a0 + (a1 - a0) * i / 120; pts.push([200 + 165 * Math.cos(a), 190 + 165 * Math.sin(a)]); }
+    for (i = 0; i <= 40; i++) pts.push(bez([360, 230], [340, 310], [262, 372], [262, 420], i / 40));
+    return pts;
+  }
+  var POLY = glassPolygon();
+  function span(y) {
+    var xs = [];
+    for (var i = 0, j = POLY.length - 1; i < POLY.length; j = i++) {
+      var xi = POLY[i][0], yi = POLY[i][1], xj = POLY[j][0], yj = POLY[j][1];
+      if ((yi > y) !== (yj > y)) xs.push(xi + (y - yi) * (xj - xi) / (yj - yi));
+    }
+    if (xs.length < 2) return null;
+    return [Math.min.apply(null, xs), Math.max.apply(null, xs)];
+  }
+  function insideAt(x, y) { var s = span(y); return !!s && x > s[0] + 1 && x < s[1] - 1; }
+  function hashDir(key) { var h = 2166136261; for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 2) ? 1 : -1; }
+  function f(v) { return Math.round(v * 100) / 100; }
+
+  // One edge from p0 to p1. If u > 0, a jigsaw tab of width u bulges along (bx, by).
+  function seg(p0, p1, bx, by, u) {
+    if (!u) return " L" + f(p1[0]) + " " + f(p1[1]);
+    var dx = p1[0] - p0[0], dy = p1[1] - p0[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ux = dx / len, uy = dy / len, mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2, H = 0.23;
+    function P(a, b) { var al = (a - 0.5) * u; return f(mx + ux * al + bx * b * u * H) + " " + f(my + uy * al + by * b * u * H); }
+    return " L" + P(0.35, 0) +
+      " C" + P(0.40, 0) + " " + P(0.42, 0.25) + " " + P(0.38, 0.55) +
+      " C" + P(0.30, 1.15) + " " + P(0.70, 1.15) + " " + P(0.62, 0.55) +
+      " C" + P(0.58, 0.25) + " " + P(0.60, 0) + " " + P(0.65, 0) +
+      " L" + f(p1[0]) + " " + f(p1[1]);
+  }
+
+  function buildGeometry(N) {
+    var total = 0, y;
+    for (y = TOP; y < BOT; y += 1) { var s0 = span(y + 0.5); if (s0) total += s0[1] - s0[0]; }
+    var A = total / N, R = Math.min(N, Math.max(1, Math.round((BOT - TOP) / Math.sqrt(A))));
+    var bh = (BOT - TOP) / R, YS = 24, bands = [], i, j, k;
+    for (i = 0; i < R; i++) {
+      var ya = TOP + i * bh, yb = ya + bh, spans = [], area = 0, minX = 1e9, maxX = -1e9;
+      for (k = 0; k < YS; k++) {
+        var yy = ya + (k + 0.5) * bh / YS, s = span(yy);
+        if (s) { spans.push({ y: yy, L: s[0], R: s[1] }); area += (s[1] - s[0]) * bh / YS; minX = Math.min(minX, s[0]); maxX = Math.max(maxX, s[1]); }
+      }
+      bands.push({ ya: ya, yb: yb, spans: spans, area: area, minX: minX, maxX: maxX });
+    }
+    // how many pieces per band (largest remainder, at least 1 each)
+    var exact = bands.map(function (b) { return b.area / A; });
+    var counts = exact.map(function (e) { return Math.max(1, Math.floor(e)); });
+    var sum = counts.reduce(function (a, b) { return a + b; }, 0);
+    while (sum < N) { var bi = 0, bv = -1e9; for (i = 0; i < R; i++) if (exact[i] - counts[i] > bv) { bv = exact[i] - counts[i]; bi = i; } counts[bi]++; sum++; }
+    while (sum > N) { var ci = -1, cv = 1e9; for (i = 0; i < R; i++) if (counts[i] > 1 && exact[i] - counts[i] < cv) { cv = exact[i] - counts[i]; ci = i; } counts[ci]--; sum--; }
+    // equal-area cuts inside each band
+    bands.forEach(function (b, bi2) {
+      var kk = counts[bi2], x0 = Math.floor(b.minX), n = Math.ceil(b.maxX) - x0, cum = [0], acc = 0, t;
+      for (t = 0; t < n; t++) { var xc = x0 + t + 0.5, c = 0; b.spans.forEach(function (sp) { if (xc >= sp.L && xc <= sp.R) c++; }); acc += c; cum.push(acc); }
+      var br = [b.minX];
+      for (j = 1; j < kk; j++) {
+        var target = acc * j / kk; t = 1; while (t < cum.length - 1 && cum[t] < target) t++;
+        var dc = cum[t] - cum[t - 1] || 1; br.push(x0 + t - 1 + (target - cum[t - 1]) / dc);
+      }
+      br.push(b.maxX); b.br = br;
+    });
+    // merged cut points along each horizontal boundary
+    var merged = [];
+    for (i = 0; i < R - 1; i++) merged.push(bands[i].br.concat(bands[i + 1].br).sort(function (a, b) { return a - b; }));
+    function hEdge(i2, xa, xb, yLine, forward) {
+      // boundary i2 sits between band i2 and band i2+1, from xa to xb (xa < xb)
+      var pts = [xa].concat(merged[i2].filter(function (x) { return x > xa + 0.01 && x < xb - 0.01; }), [xb]), out = "", segs = [];
+      for (var q = 0; q < pts.length - 1; q++) {
+        var p = pts[q], r = pts[q + 1], mid = (p + r) / 2, up = bands[i2], dn = bands[i2 + 1];
+        var both = mid > up.minX && mid < up.maxX && mid > dn.minX && mid < dn.maxX && insideAt(mid, yLine);
+        var u = both && (r - p) > 0.45 * bh ? Math.min(r - p, bh) : 0;
+        segs.push({ a: [p, yLine], b: [r, yLine], u: u, d: hashDir("h" + i2 + "_" + Math.round(p * 10)) });
+      }
+      if (!forward) segs.reverse().forEach(function (sg) { var t2 = sg.a; sg.a = sg.b; sg.b = t2; });
+      segs.forEach(function (sg) { out += seg(sg.a, sg.b, 0, sg.d, sg.u); });
+      return out;
+    }
+    var pieces = [];
+    bands.forEach(function (b, bi3) {
+      for (j = 0; j < b.br.length - 1; j++) {
+        var x0 = b.br[j], x1 = b.br[j + 1], ya = b.ya, yb = b.yb;
+        var d = "M" + f(x0) + " " + f(ya);
+        d += bi3 > 0 ? hEdge(bi3 - 1, x0, x1, ya, true) : seg([x0, ya], [x1, ya], 0, 0, 0);
+        var vr = j < b.br.length - 2 && insideAt(x1, (ya + yb) / 2);
+        d += seg([x1, ya], [x1, yb], hashDir("v" + bi3 + "_" + j), 0, vr ? Math.min(bh, x1 - x0, b.br[j + 2] - x1) : 0);
+        d += bi3 < R - 1 ? hEdge(bi3, x0, x1, yb, false) : seg([x1, yb], [x0, yb], 0, 0, 0);
+        var vl = j > 0 && insideAt(x0, (ya + yb) / 2);
+        d += seg([x0, yb], [x0, ya], hashDir("v" + bi3 + "_" + (j - 1)), 0, vl ? Math.min(bh, x1 - x0, x0 - b.br[j - 1]) : 0);
+        // label position: centre of the visible part of the piece
+        var wsum = 0, cx = 0, cy = 0, wmax = 0;
+        b.spans.forEach(function (sp) { var o = Math.min(sp.R, x1) - Math.max(sp.L, x0); if (o > 0) { wsum += o; cx += o * (Math.max(sp.L, x0) + o / 2); cy += o * sp.y; wmax = Math.max(wmax, o); } });
+        var pcx = wsum ? cx / wsum : (x0 + x1) / 2, pcy = wsum ? cy / wsum : (ya + yb) / 2, pw = wmax || (x1 - x0);
+        var sAt = span(pcy);
+        if (sAt) { var lo = Math.max(sAt[0], x0), hi = Math.min(sAt[1], x1); if (hi > lo) { pcx = (lo + hi) / 2; pw = hi - lo; } }
+        pieces.push({ d: d + " Z", cx: pcx, cy: pcy, w: pw, h: bh });
+      }
+    });
+    return { order: pieces, n: N };
+  }
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, parent) { var e = document.createElementNS(SVGNS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+  function drawBulb() {
+    var need = Math.max(CONFIG.MIN_PIECES, st.participants.reduce(function (m, p) { return Math.max(m, p.s + 1); }, 0));
+    if (geo && geo.n === need) return;
+    geo = buildGeometry(need);
+    var svg = $("bulb");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var defs = el("defs", {}, svg);
+    var lg = el("radialGradient", { id: "litGrad", cx: "50%", cy: "40%", r: "70%" }, defs);
+    el("stop", { offset: "0%", "stop-color": "#FFF3C4" }, lg);
+    el("stop", { offset: "60%", "stop-color": "#FFD45E" }, lg);
+    el("stop", { offset: "100%", "stop-color": "#F5B53C" }, lg);
+    var halo = el("radialGradient", { id: "halo", cx: "50%", cy: "50%", r: "50%" }, defs);
+    el("stop", { offset: "0%", "stop-color": "#FFC94D", "stop-opacity": ".55" }, halo);
+    el("stop", { offset: "55%", "stop-color": "#FF7AAE", "stop-opacity": ".12" }, halo);
+    el("stop", { offset: "100%", "stop-color": "#8B6CFF", "stop-opacity": "0" }, halo);
+    var fl = el("filter", { id: "glow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
+    el("feGaussianBlur", { stdDeviation: "1.2", result: "b" }, fl);
+    var m = el("feMerge", {}, fl); el("feMergeNode", { in: "b" }, m); el("feMergeNode", { in: "SourceGraphic" }, m);
+    var cp = el("clipPath", { id: "glassClip" }, defs); el("path", { d: GLASS }, cp);
+    var glassFill = el("linearGradient", { id: "glassFill", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
+    el("stop", { offset: "0%", "stop-color": "#2A2342" }, glassFill);
+    el("stop", { offset: "100%", "stop-color": "#17132A" }, glassFill);
+    var metal = el("linearGradient", { id: "metal", x1: "0", y1: "0", x2: "1", y2: "0" }, defs);
+    el("stop", { offset: "0%", "stop-color": "#3B3452" }, metal);
+    el("stop", { offset: "45%", "stop-color": "#7A7196" }, metal);
+    el("stop", { offset: "100%", "stop-color": "#2E2842" }, metal);
+
+    el("circle", { id: "haloCircle", cx: 200, cy: 200, r: 200, fill: "url(#halo)", opacity: "0" }, svg);
+    el("path", { d: GLASS, fill: "url(#glassFill)" }, svg);
+    var g = el("g", { "clip-path": "url(#glassClip)" }, svg);
+    pieceEls = []; nameEls = [];
+    var gNames = el("g", { "clip-path": "url(#glassClip)" });
+    geo.order.forEach(function (cell, slot) {
+      var p = el("path", { d: cell.d, "class": "pc", "data-slot": slot }, g);
+      var t = el("text", { x: f(cell.cx), y: f(cell.cy), "class": "pname" }, gNames);
+      pieceEls.push(p); nameEls.push(t);
+    });
+    svg.appendChild(gNames);
+    el("path", { d: GLASS, fill: "none", stroke: "rgba(220,210,255,.35)", "stroke-width": "2" }, svg);
+    el("path", { d: "M92 150 C102 112 128 84 160 70", fill: "none", stroke: "rgba(255,255,255,.22)", "stroke-width": "5", "stroke-linecap": "round" }, svg);
+    // screw base
+    [424, 446, 468].forEach(function (y) { el("rect", { x: 140, y: y, width: 120, height: 18, rx: 7, fill: "url(#metal)" }, svg); });
+    el("path", { d: "M152 490 L248 490 L228 508 Q200 516 172 508 Z", fill: "#2E2842" }, svg);
+  }
+  $("bulb").addEventListener("click", function (e) {
+    var s = e.target && e.target.getAttribute && e.target.getAttribute("data-slot");
+    if (s === null || s === undefined) return;
+    selectedSlot = Number(s); paint(); showInfo();
+  });
+
+  // ===== RENDER =====
+  function litSet() {
+    var set = {};
+    if (view === "joined") st.participants.forEach(function (p) { set[p.s] = 1; });
+    else (st.checkins[view] || []).forEach(function (s) { set[s] = 1; });
+    return set;
+  }
+  function paint() {
+    drawBulb();
+    var names = {}; st.participants.forEach(function (p) { names[p.s] = p.n; });
+    var lit = litSet(), litCount = 0;
+    for (var i = 0; i < pieceEls.length; i++) {
+      var claimed = i in names, on = !!lit[i] && claimed;
+      if (on) litCount++;
+      var cls = "pc" + (claimed ? " claimed" : "") + (on ? " lit" : "") + (me && me.slot === i ? " mine" : "") + (selectedSlot === i ? " sel" : "");
+      pieceEls[i].setAttribute("class", cls);
+      var label = claimed ? names[i] : "", cell = geo.order[i];
+      var fsz = Math.max(1.8, Math.min(cell.h * 0.26, 26, cell.w * 0.8 / (Math.max(3, label.length) * 0.62)));
+      nameEls[i].setAttribute("font-size", fsz.toFixed(2));
+      nameEls[i].textContent = label;
+      nameEls[i].setAttribute("class", "pname" + (on ? " on" : ""));
+    }
+    var joined = st.participants.length;
+    var frac = view === "joined" ? Math.min(1, joined / 250) : litCount / Math.max(joined, 1);
+    var h = $("haloCircle"); if (h) h.setAttribute("opacity", (0.15 + 0.85 * Math.min(1, frac)).toFixed(2));
+    var stat = $("stat");
+    stat.textContent = "";
+    var b = document.createElement("b");
+    if (view === "joined") { b.textContent = joined; stat.appendChild(b); stat.appendChild(document.createTextNode(joined < geo.order.length ? " of the first " + geo.order.length + " pieces claimed" : (joined === 1 ? " person" : " people") + " in the bulb")); }
+    else { b.textContent = litCount; stat.appendChild(b); stat.appendChild(document.createTextNode(" of " + joined + " lit on Day " + view)); }
+  }
+  function showInfo() {
+    var info = $("info");
+    info.textContent = "";
+    if (selectedSlot === null) { info.textContent = "Tap a piece to see whose it is."; return; }
+    var p = null; st.participants.forEach(function (x) { if (x.s === selectedSlot) p = x; });
+    if (!p) { info.textContent = "This piece is still open. Claim it below and it's yours."; return; }
+    var b = document.createElement("b"); b.textContent = p.n; info.appendChild(b);
+    var day = currentDay(now()), daysSoFar = Math.min(day, CONFIG.DAYS), litDays = 0;
+    for (var d = 1; d <= daysSoFar; d++) if ((st.checkins[d] || []).indexOf(p.s) >= 0) litDays++;
+    var txt;
+    if (day < 1) txt = " joined the challenge";
+    else if (view === "joined") txt = " · lit " + litDays + " of " + daysSoFar + " days so far";
+    else txt = ((st.checkins[view] || []).indexOf(p.s) >= 0 ? " · lit on Day " : " · not lit on Day ") + view + " · " + litDays + " of " + daysSoFar + " days so far";
+    if (me && me.slot === p.s) txt += " (you)";
+    info.appendChild(document.createTextNode(txt));
+  }
+  function renderTabs() {
+    var day = currentDay(now()), tabs = $("tabs");
+    if (view === null) view = day >= 1 ? Math.min(day, CONFIG.DAYS) : "joined";
+    var key = day + "|" + view;
+    if (tabs.getAttribute("data-key") === key) return;
+    tabs.setAttribute("data-key", key);
+    tabs.textContent = "";
+    function add(label, v, disabled, isToday) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tab" + (view === v ? " on" : "") + (isToday ? " today" : "");
+      b.textContent = label; b.disabled = !!disabled;
+      b.setAttribute("role", "tab"); b.setAttribute("aria-selected", view === v ? "true" : "false");
+      b.addEventListener("click", function () { view = v; renderTabs(); paint(); showInfo(); });
+      tabs.appendChild(b);
+      return b;
+    }
+    add("Joined", "joined", false, false);
+    for (var d = 1; d <= CONFIG.DAYS; d++) {
+      var b = add(d === day ? "Day " + d + " · today" : "Day " + d, d, d > day, d === day);
+      if (view === d) setTimeout(function (x) { return function () { x.scrollIntoView({ block: "nearest", inline: "center" }); }; }(b), 0);
+    }
+  }
+
+  function tz(t, opts) { try { return new Intl.DateTimeFormat("en-US", opts).format(new Date(t)); } catch (e) { return ""; } }
+  function tick() {
+    var t = now(), day = currentDay(t), label, digits, sub = "", pct = 0;
+    if (day === 0) {
+      var ms = CONFIG.START_MS - t, s = Math.floor(ms / 1000);
+      var dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+      label = "Challenge starts in";
+      digits = dd + '<span class="u">d</span>' + pad(hh) + '<span class="u">h</span>' + pad(mm) + '<span class="u">m</span>' + pad(ss) + '<span class="u">s</span>';
+      sub = "Monday, Dec 7 · 12:00 AM Central";
+      var local = tz(CONFIG.START_MS, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      var central = tz(CONFIG.START_MS, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
+      if (local && central && local !== central) sub += " (" + local + " your time)";
+      pct = Math.max(0, Math.min(100, 100 - ms / (7 * DAY_MS) * 100));
+    } else if (day <= CONFIG.DAYS) {
+      var end = CONFIG.START_MS + day * DAY_MS, left = Math.max(0, Math.floor((end - t) / 1000));
+      label = "Day " + day + " of " + CONFIG.DAYS + " · today's check-in closes in";
+      digits = pad(Math.floor(left / 3600)) + '<span class="u">h</span>' + pad(Math.floor(left % 3600 / 60)) + '<span class="u">m</span>' + pad(left % 60) + '<span class="u">s</span>';
+      sub = "Closes at midnight Central. A new day opens right after.";
+      var localEnd = tz(end, { hour: "numeric", minute: "2-digit" });
+      var centralEnd = tz(end, { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
+      if (localEnd && centralEnd && localEnd !== centralEnd) sub = "Closes at midnight Central (" + localEnd + " your time).";
+      pct = 100 - (end - t) / DAY_MS * 100;
+    } else {
+      label = "The challenge is complete"; digits = CONFIG.DAYS + " / " + CONFIG.DAYS; sub = "Thank you for showing up."; pct = 100;
+    }
+    $("clockLabel").textContent = label;
+    $("clockDigits").innerHTML = digits; // built only from numbers and fixed markup
+    $("clockSub").textContent = sub;
+    $("clockBar").style.width = pct.toFixed(2) + "%";
+    renderTabs();
+    renderMe();
+  }
+
+  var lastMeKey = "";
+  function renderMe() {
+    var joinP = $("joinPanel"), meP = $("mePanel");
+    if (!me) { joinP.classList.remove("hidden"); meP.classList.add("hidden"); lastMeKey = ""; return; }
+    joinP.classList.add("hidden"); meP.classList.remove("hidden");
+    var day = currentDay(now()), done = day >= 1 && day <= CONFIG.DAYS && (st.checkins[day] || []).indexOf(me.slot) >= 0;
+    var key = day + "|" + done + "|" + me.slot;
+    if (key === lastMeKey) return;
+    lastMeKey = key;
+    $("meName").textContent = me.nickname;
+    var title = $("ciTitle"), hint = $("ciHint"), form = $("ciForm"), doneEl = $("ciDone");
+    form.classList.add("hidden"); doneEl.classList.add("hidden");
+    if (day === 0) {
+      title.textContent = "Check-ins open December 7";
+      hint.textContent = "Come back on day 1 to log your first action. Your piece is already lit on the Joined tab.";
+    } else if (day > CONFIG.DAYS) {
+      title.textContent = "You made it to the end";
+      hint.textContent = "Tap through the days above to see your piece across all " + CONFIG.DAYS + " days.";
+    } else if (done) {
+      title.textContent = "Day " + day + " is done";
+      hint.textContent = "Your piece is lit for today. Come back tomorrow, the next window opens at midnight Central.";
+      doneEl.classList.remove("hidden");
+    } else {
+      title.textContent = "Day " + day + " check-in";
+      hint.textContent = "Done your 21 minutes today? Log it before the clock runs out and your piece lights up.";
+      form.classList.remove("hidden");
+    }
+  }
+
+  // ===== FORMS =====
+  function counter(input, out, max) { function u() { out.textContent = input.value.length + "/" + max; } input.addEventListener("input", u); u(); }
+  counter($("nick"), $("nickCount"), 16);
+  counter($("goal"), $("goalCount"), 200);
+  counter($("ciNote"), $("noteCount"), 280);
+
+  $("joinForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = $("joinMsg"), btn = $("joinBtn");
+    var nickname = $("nick").value.trim(), email = $("email").value.trim(), goal = $("goal").value.trim();
+    if (!nickname) return setMsg(msg, "Add a nickname.", "err");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setMsg(msg, "That email doesn't look right.", "err");
+    if (!goal) return setMsg(msg, "Tell us the goal you're working towards.", "err");
+    btn.disabled = true; btn.textContent = "Claiming your piece…"; setMsg(msg, "");
+    apiPost({ action: "join", nickname: nickname, email: email, goal: goal }).then(function (r) {
+      if (!r || !r.ok) { setMsg(msg, (r && r.message) || "Something went wrong. Try again.", "err"); return; }
+      saveMe({ email: email.toLowerCase(), code: r.code, slot: r.slot, nickname: r.nickname });
+      if (!st.participants.some(function (p) { return p.s === r.slot; })) st.participants.push({ s: r.slot, n: r.nickname });
+      $("wName").textContent = r.nickname;
+      $("wCode").textContent = r.code;
+      if (CONFIG.GROUP_CHAT_URL && /^https:\/\//.test(CONFIG.GROUP_CHAT_URL)) { var a = $("chatLink"); a.href = CONFIG.GROUP_CHAT_URL; a.classList.remove("hidden"); }
+      $("welcome").classList.remove("hidden");
+      view = currentDay(now()) >= 1 ? view : "joined";
+      selectedSlot = r.slot; lastMeKey = "";
+      renderTabs(); paint(); showInfo(); renderMe();
+      focusMine();
+      refresh();
+    }).catch(function () { setMsg(msg, NET_ERR, "err"); })
+      .then(function () { btn.disabled = false; btn.textContent = "Claim my piece"; });
+  });
+
+  $("showSignin").addEventListener("click", function () { $("signinForm").classList.toggle("hidden"); });
+  $("signinForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = $("siMsg"), btn = $("siBtn");
+    var email = $("siEmail").value.trim().toLowerCase(), code = $("siCode").value.trim().toUpperCase();
+    if (!email || !code) return setMsg(msg, "Enter your email and code.", "err");
+    btn.disabled = true;
+    apiPost({ action: "verify", email: email, code: code }).then(function (r) {
+      if (!r || !r.ok) { setMsg(msg, (r && r.message) || "That email and code don't match.", "err"); return; }
+      saveMe({ email: email, code: code, slot: r.slot, nickname: r.nickname });
+      selectedSlot = r.slot; lastMeKey = "";
+      paint(); showInfo(); renderMe(); focusMine();
+    }).catch(function () { setMsg(msg, NET_ERR, "err"); }).then(function () { btn.disabled = false; });
+  });
+  $("resendBtn").addEventListener("click", function () {
+    var msg = $("siMsg"), email = $("siEmail").value.trim();
+    if (!email) return setMsg(msg, "Enter the email you joined with first.", "err");
+    apiPost({ action: "resend", email: email }).then(function (r) { setMsg(msg, (r && r.message) || "Sent.", "ok"); })
+      .catch(function () { setMsg(msg, NET_ERR, "err"); });
+  });
+
+  $("ciForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = $("ciMsg"), btn = $("ciBtn");
+    btn.disabled = true; btn.textContent = "Lighting your piece…"; setMsg(msg, "");
+    apiPost({ action: "checkin", email: me.email, code: me.code, note: $("ciNote").value.trim() }).then(function (r) {
+      if (!r || !r.ok) {
+        if (r && r.error === "auth") { saveMe(null); }
+        setMsg(msg, (r && r.message) || "Something went wrong. Try again.", "err"); return;
+      }
+      var list = st.checkins[r.day] = st.checkins[r.day] || [];
+      if (list.indexOf(r.slot) < 0) list.push(r.slot);
+      $("ciNote").value = ""; $("noteCount").textContent = "0/280";
+      view = r.day; selectedSlot = r.slot; lastMeKey = "";
+      renderTabs(); paint(); showInfo(); renderMe();
+      setMsg(msg, r.already ? "You'd already logged today. You're all set." : "Logged. Your piece is lit for Day " + r.day + ".", "ok");
+      focusMine();
+      refresh();
+    }).catch(function () { setMsg(msg, NET_ERR, "err"); })
+      .then(function () { btn.disabled = false; btn.textContent = "Log today's 21 minutes"; });
+  });
+
+  $("signout").addEventListener("click", function () { saveMe(null); $("welcome").classList.add("hidden"); selectedSlot = null; paint(); showInfo(); renderMe(); });
+
+  // ===== ZOOM =====
+  function applyZoom(center) {
+    var sc = $("bulbScroll"), svg = $("bulb");
+    svg.style.width = (zoom * 100) + "%";
+    sc.style.overflow = zoom > 1 ? "auto" : "hidden";
+    if (center) requestAnimationFrame(function () {
+      sc.scrollLeft = center[0] * sc.scrollWidth - sc.clientWidth / 2;
+      sc.scrollTop = center[1] * sc.scrollHeight - sc.clientHeight / 2;
+    });
+  }
+  function viewCenter() {
+    var sc = $("bulbScroll");
+    return [(sc.scrollLeft + sc.clientWidth / 2) / sc.scrollWidth, (sc.scrollTop + sc.clientHeight / 2) / sc.scrollHeight];
+  }
+  $("zoomIn").addEventListener("click", function () { var c = viewCenter(); zoom = Math.min(4, zoom + 1); applyZoom(c); });
+  $("zoomOut").addEventListener("click", function () { var c = viewCenter(); zoom = Math.max(1, zoom - 1); applyZoom(c); });
+  function focusMine() {
+    if (!me || !geo || !geo.order[me.slot]) return;
+    var cell = geo.order[me.slot];
+    var n = geo.order.length;
+    zoom = Math.max(zoom, n >= 80 ? 3 : n >= 30 ? 2 : 1);
+    applyZoom(zoom > 1 ? [cell.cx / 400, cell.cy / 520] : null);
+    $("bulbScroll").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // ===== DATA LOOP =====
+  function refresh() {
+    return apiGet().then(function (r) {
+      if (!r || !r.ok) return;
+      if (typeof r.now === "number" && !PREVIEW) offset = r.now - Date.now();
+      st.participants = r.participants || [];
+      st.checkins = r.checkins || {};
+      if (me && !st.participants.some(function (p) { return p.s === me.slot; }) && !PREVIEW) {
+        // keep local piece visible until the server catches up
+        st.participants.push({ s: me.slot, n: me.nickname });
+      }
+      lastMeKey = "";
+      renderTabs(); paint(); showInfo(); renderMe();
+    }).catch(function () { /* try again on the next cycle */ });
+  }
+
+  if (PREVIEW) { previewInit(); $("previewBanner").classList.remove("hidden"); }
+  applyZoom();
+  tick(); paint();
+  refresh();
+  setInterval(tick, 1000);
+  setInterval(refresh, 45000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
+})();
+</script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
