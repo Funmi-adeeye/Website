@@ -7,12 +7,13 @@
   and set data-tab="id" on its <header> so the tab highlights).
 */
 (function () {
+  // To hide a tab, put // at the start of its line. To show it again, delete the //.
   var TABS = [
     ["Challenges", "challenges/", "challenges"],
-    ["Projects", "projects/", "projects"],
-    ["Resources", "resources/", "resources"],
+    // ["Projects", "projects/", "projects"],
+    // ["Resources", "resources/", "resources"],
     ["About me", "about/", "about"],
-    ["Funmi's random thoughts", "thoughts/", "thoughts"]
+    // ["Funmi's random thoughts", "thoughts/", "thoughts"],
   ];
 
   // Works on the real domain and on a preview address: links are built from where this file lives.
