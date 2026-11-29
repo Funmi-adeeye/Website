@@ -8,116 +8,123 @@
 <meta property="og:title" content="21 in 21 · a challenge with Funmilayo Adeeye">
 <meta property="og:description" content="21 focused minutes a day, for 21 days, on one goal. Starts December 7.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#110E1B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='26' r='20' fill='%23FFC94D'/%3E%3Crect x='24' y='46' width='16' height='10' rx='3' fill='%238B6CFF'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F8F6F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='26' r='20' fill='%23F5B82E'/%3E%3Crect x='24' y='46' width='16' height='10' rx='3' fill='%235B3FD0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
-  :root {
-    --bg: #110E1B;
-    --surface: #1A1628;
-    --surface-2: #221D33;
-    --line: rgba(255,255,255,.09);
-    --text: #F4F1FA;
-    --muted: #A8A2BB;
-    --yellow: #FFC94D;
-    --yellow-soft: #FFE29A;
-    --purple: #8B6CFF;
-    --purple-deep: #4A3A8C;
-    --pink: #FF7AAE;
-    --radius: 18px;
-  }
+  /* Colors live here too, so the page still looks right if the shared stylesheet is slow or missing */
+  :root { --bg: #F8F6F1; --surface: #FFFFFF; --surface-2: #F1EEF7; --line: rgba(29,26,43,.09); --line-strong: rgba(29,26,43,.16); --text: #1D1A2B; --text-2: #3F3A52; --muted: #6B6680; --yellow: #F5B82E; --yellow-soft: #FFF1C7; --purple: #5B3FD0; --purple-soft: #EEE9FF; --pink: #E0457F; --shadow: 0 1px 2px rgba(29,26,43,.04), 0 8px 24px rgba(29,26,43,.05); }
+  body { margin: 0; background: radial-gradient(1000px 520px at 50% -12%, #ECE6FF 0%, rgba(236,230,255,0) 70%) no-repeat, var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: radial-gradient(1200px 700px at 50% -10%, #241B3F 0%, var(--bg) 60%) fixed, var(--bg);
-    color: var(--text);
-    font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 560px; margin: 0 auto; padding: 28px 18px 56px; }
+  .glow { background: linear-gradient(transparent 58%, rgba(245,184,46,.55) 58%, rgba(245,184,46,.55) 92%, transparent 92%); padding: 0 .06em; }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 18px 40px; }
   h1, h2, .display { font-family: "Space Grotesk", Inter, system-ui, sans-serif; letter-spacing: -.02em; }
   .eyebrow { color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
-  .eyebrow b { color: var(--yellow); font-weight: 600; }
-  h1 { font-size: clamp(34px, 9vw, 48px); line-height: 1.02; margin: 0 0 12px; }
-  h1 .glow { color: var(--yellow); text-shadow: 0 0 28px rgba(255,201,77,.45); }
-  .lede { color: #D9D4E6; margin: 0 0 22px; font-size: 17px; }
+  .eyebrow b { color: var(--purple); font-weight: 600; }
+  h1 { font-size: clamp(38px, 10vw, 54px); line-height: 1.02; margin: 0 0 12px; }
+  .lede { color: var(--text-2); margin: 0 0 18px; font-size: 17px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 20px; }
+  .hero-actions .btn { width: auto; flex: 1 1 auto; text-align: center; text-decoration: none; }
 
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
   .clock { display: grid; gap: 6px; margin-bottom: 18px; }
   .clock .label { color: var(--muted); font-size: 14px; }
-  .clock .digits { font-family: "Space Grotesk", monospace; font-size: clamp(30px, 9vw, 40px); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .clock .digits { font-family: "Space Grotesk", monospace; font-size: clamp(30px, 9vw, 40px); font-weight: 700; font-variant-numeric: tabular-nums; }
   .clock .digits span.u { color: var(--muted); font-size: .5em; font-weight: 500; margin: 0 6px 0 1px; }
   .clock .sub { color: var(--muted); font-size: 13px; }
-  .clock .bar { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
+  .clock .bar { height: 5px; border-radius: 5px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
   .clock .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--purple), var(--pink), var(--yellow)); transition: width 1s linear; }
 
-  .btn { appearance: none; border: 0; border-radius: 999px; padding: 14px 20px; font: 600 16px/1 Inter, sans-serif; cursor: pointer; width: 100%; transition: transform .08s ease, opacity .2s; }
+  .btn { appearance: none; border: 0; border-radius: 999px; padding: 14px 20px; font: 600 16px/1 Inter, sans-serif; cursor: pointer; width: 100%; transition: transform .08s ease, opacity .2s; display: inline-block; }
   .btn:active { transform: scale(.98); }
-  .btn-primary { background: var(--yellow); color: #1B1405; box-shadow: 0 6px 24px rgba(255,201,77,.25); }
-  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn-primary { background: var(--purple); color: #fff; box-shadow: 0 6px 20px rgba(91,63,208,.25); }
+  .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); }
+  .btn-danger { background: #C7334F; color: #fff; }
   .btn[disabled] { opacity: .55; cursor: default; }
-  .linkbtn { background: none; border: 0; color: var(--yellow-soft); font: 500 14px Inter, sans-serif; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .linkbtn { background: none; border: 0; color: var(--purple); font: 500 14px Inter, sans-serif; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
-  /* Bulb */
+  /* Bulb card */
   .bulb-card { padding: 14px 14px 16px; margin-bottom: 18px; }
+  .views { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 999px; margin: 0 0 12px; }
+  .views button { flex: 1; border: 0; background: transparent; border-radius: 999px; padding: 9px 10px; font: 600 14px/1 Inter, sans-serif; color: var(--muted); cursor: pointer; }
+  .views button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(29,26,43,.12); }
   .bulb-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 2px 4px 10px; }
   .stat { font-size: 14px; color: var(--muted); }
   .stat b { color: var(--text); font-family: "Space Grotesk", sans-serif; font-size: 18px; }
   .zoom { display: flex; gap: 6px; }
-  .zoom button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: 600 18px/1 Inter, sans-serif; cursor: pointer; }
-  .bulb-scroll { overflow: auto; border-radius: 14px; -webkit-overflow-scrolling: touch; max-height: 78vh; }
+  .zoom button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); font: 600 18px/1 Inter, sans-serif; cursor: pointer; }
+  .bulb-scroll { overflow: hidden; border-radius: 14px; -webkit-overflow-scrolling: touch; max-height: 78vh; }
   .bulb-scroll svg { display: block; width: 100%; height: auto; margin: 0 auto; touch-action: manipulation; }
-  .pc { stroke: rgba(210,200,255,.16); stroke-width: .6; fill: rgba(255,255,255,.015); transition: fill .5s ease, stroke .5s ease; cursor: pointer; }
-  .pc.claimed { fill: rgba(139,108,255,.20); stroke: rgba(170,150,255,.32); }
-  .pc.lit { fill: url(#litGrad); stroke: rgba(255,236,170,.9); filter: url(#glow); }
-  .pc.mine { stroke: var(--pink); stroke-width: 1.6; }
-  .pc.sel { stroke: #fff; stroke-width: 1.6; }
-  .pname { font-family: Inter, sans-serif; font-weight: 600; fill: rgba(235,228,255,.75); pointer-events: none; text-anchor: middle; dominant-baseline: central; }
-  .pname.on { fill: #3A2600; }
+  .pc { stroke: rgba(91,63,208,.20); stroke-width: .7; fill: rgba(255,255,255,.45); transition: fill .5s ease, stroke .5s ease; cursor: pointer; }
+  .pc.claimed { fill: rgba(91,63,208,.13); stroke: rgba(91,63,208,.38); }
+  .pc.lit { fill: url(#litGrad); stroke: #DE9C17; filter: url(#glow); }
+  .pc.mine { stroke: var(--pink); stroke-width: 2; }
+  .pc.sel { stroke: var(--text); stroke-width: 2; }
+  .pname { font-family: Inter, sans-serif; font-weight: 600; fill: #3B2E6E; pointer-events: none; text-anchor: middle; dominant-baseline: central; }
+  .pname.on { fill: #4A3000; }
   .info { min-height: 22px; text-align: center; font-size: 14px; color: var(--muted); margin: 10px 4px 2px; }
   .info b { color: var(--text); }
+  .info .g { display: block; color: var(--text-2); margin-top: 4px; font-style: italic; }
   .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
   .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; margin: 0 -2px 4px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tab { flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 8px 14px; font: 500 14px/1 Inter, sans-serif; cursor: pointer; white-space: nowrap; }
-  .tab.on { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .tab.today:not(.on) { border-color: var(--yellow); color: var(--yellow-soft); }
-  .tab[disabled] { opacity: .35; cursor: default; }
+  .tab { flex: 0 0 auto; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: 500 14px/1 Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+  .tab.on { background: var(--text); color: #fff; border-color: var(--text); }
+  .tab.today:not(.on) { border-color: var(--yellow); background: var(--yellow-soft); }
+  .tab[disabled] { opacity: .4; cursor: default; }
+
+  /* Goals wall */
+  .goals { display: grid; gap: 10px; max-height: 70vh; overflow: auto; padding: 2px; }
+  .goal { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--bg); }
+  .goal .who { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 15px; }
+  .goal .who span { font-weight: 500; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .goal p { margin: 4px 0 0; color: var(--text-2); font-size: 15px; }
+  .goal.me { border-color: var(--pink); }
+  .goals-empty { color: var(--muted); text-align: center; padding: 26px 10px; border: 1px dashed var(--line-strong); border-radius: 14px; }
 
   /* Forms */
   .panel h2 { font-size: 22px; margin: 0 0 4px; }
   .panel p.hint { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
   label { display: block; font-size: 14px; font-weight: 500; margin: 0 0 6px; }
   .field { margin-bottom: 14px; }
-  input, textarea { width: 100%; font: 16px Inter, sans-serif; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none; }
-  input:focus, textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(139,108,255,.25); }
+  input[type=text], input[type=email], input:not([type]), textarea { width: 100%; font: 16px Inter, sans-serif; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px; outline: none; }
+  input:focus, textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,63,208,.18); }
   textarea { resize: vertical; min-height: 84px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 500; margin: -4px 0 16px; cursor: pointer; }
+  .check input { width: 20px; height: 20px; margin: 0; accent-color: var(--purple); flex: 0 0 auto; }
+  .check small { display: block; color: var(--muted); font-weight: 400; }
   .count { float: right; color: var(--muted); font-weight: 400; font-size: 12px; }
   .msg { font-size: 14px; margin: 10px 0 0; min-height: 1em; }
-  .msg.err { color: #FF9C9C; }
-  .msg.ok { color: var(--yellow-soft); }
+  .msg.err { color: #B3263F; }
+  .msg.ok { color: #2E7D4F; }
   .private { color: var(--muted); font-size: 13px; margin: 12px 0 0; text-align: center; }
-  .code { font-family: "Space Grotesk", monospace; font-size: 30px; font-weight: 700; letter-spacing: 6px; color: var(--yellow); margin: 4px 0; }
+  .code { font-family: "Space Grotesk", monospace; font-size: 30px; font-weight: 700; letter-spacing: 6px; color: var(--purple); margin: 4px 0; }
   .row { display: flex; gap: 10px; }
   .row > * { flex: 1; }
   .sep { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
-  .done-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,201,77,.12); color: var(--yellow-soft); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+  .done-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow-soft); color: #6B4A00; border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px; }
   .hidden { display: none !important; }
 
   .how { margin-top: 26px; }
   .how h2 { font-size: 20px; margin: 0 0 12px; }
   .how ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .how li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; color: #D9D4E6; }
-  .how li span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 14px "Space Grotesk", sans-serif; background: var(--surface-2); color: var(--yellow); border: 1px solid var(--line); }
+  .how li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; color: var(--text-2); }
+  .how li span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 14px "Space Grotesk", sans-serif; background: var(--yellow-soft); color: #6B4A00; }
   .how li b { color: var(--text); }
-  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 30px; }
-  .preview { background: rgba(255,122,174,.12); color: #FFC2DA; border: 1px solid rgba(255,122,174,.3); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
+  .page-foot { max-width: 560px; margin: 8px auto 0; padding: 0 18px 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+  .optout-link { background: none; border: 0; padding: 0; color: var(--muted); font: 13px Inter, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .preview { background: #FFF0F5; color: #9C2456; border: 1px solid #F6C4D7; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
+
+  /* Opt-out dialog */
+  .overlay { position: fixed; inset: 0; background: rgba(29,26,43,.45); display: grid; place-items: end center; padding: 16px; z-index: 50; }
+  @media (min-width: 600px) { .overlay { place-items: center; } }
+  .sheet { width: 100%; max-width: 460px; background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: 0 20px 60px rgba(29,26,43,.25); max-height: 90vh; overflow: auto; }
+  .sheet h2 { font-size: 21px; margin: 0 0 6px; }
 </style>
 </head>
 <body>
@@ -128,6 +135,10 @@
   <p class="eyebrow">21-day challenge · with <b>Funmilayo Adeeye</b></p>
   <h1><span class="glow">21</span> in 21</h1>
   <p class="lede">Pick one goal. Give it 21 focused minutes every day for 21 days. Everyone who joins adds a piece to the bulb, and every day you log your 21 minutes, your piece lights up.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#joinPanel" id="heroJoin">Join the challenge</a>
+    <a class="btn btn-ghost hidden" id="chatBtn" target="_blank" rel="noopener">Join the group chat</a>
+  </div>
 
   <section class="card clock" aria-live="polite">
     <div class="label" id="clockLabel">Challenge starts in</div>
@@ -137,22 +148,34 @@
   </section>
 
   <section class="card bulb-card">
-    <div class="bulb-top">
-      <div class="stat" id="stat"><b>0</b> joined</div>
-      <div class="zoom" aria-label="Zoom">
-        <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
-        <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+    <div class="views" role="tablist">
+      <button type="button" id="vBulb" class="on" role="tab" aria-selected="true">Bulb</button>
+      <button type="button" id="vGoals" role="tab" aria-selected="false">Goals</button>
+    </div>
+
+    <div id="bulbView">
+      <div class="bulb-top">
+        <div class="stat" id="stat"><b>0</b> joined</div>
+        <div class="zoom" aria-label="Zoom">
+          <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+          <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="bulb-scroll" id="bulbScroll">
+        <svg id="bulb" viewBox="0 0 400 520" role="img" aria-label="A light bulb made of puzzle pieces, one per person in the challenge"></svg>
+      </div>
+      <div class="info" id="info">Tap a piece to see whose it is.</div>
+      <div class="legend">
+        <span><i style="background:#FFC94D"></i>Lit</span>
+        <span><i style="background:rgba(91,63,208,.25)"></i>Joined, not lit yet</span>
+        <span><i style="border:1.5px solid var(--pink)"></i>You</span>
       </div>
     </div>
-    <div class="tabs" id="tabs" role="tablist"></div>
-    <div class="bulb-scroll" id="bulbScroll">
-      <svg id="bulb" viewBox="0 0 400 520" role="img" aria-label="A light bulb made of puzzle pieces, one per person in the challenge"></svg>
-    </div>
-    <div class="info" id="info">Tap a piece to see whose it is.</div>
-    <div class="legend">
-      <span><i style="background:var(--yellow)"></i>Lit</span>
-      <span><i style="background:rgba(139,108,255,.45)"></i>Joined, not lit yet</span>
-      <span><i style="border:1.5px solid var(--pink)"></i>You</span>
+
+    <div id="goalsView" class="hidden">
+      <div class="bulb-top"><div class="stat" id="goalsStat"></div></div>
+      <div class="goals" id="goalsList"></div>
     </div>
   </section>
 
@@ -173,10 +196,11 @@
         <label for="goal">The goal you're working towards <span class="count" id="goalCount">0/200</span></label>
         <textarea id="goal" name="goal" maxlength="200" placeholder="e.g. Finish my portfolio site and send it to 10 companies" required></textarea>
       </div>
+      <label class="check"><input type="checkbox" id="goalPublic"><span>Show my goal to other participants<small>It appears with your nickname on the Goals tab. You can change this later.</small></span></label>
       <button class="btn btn-primary" type="submit" id="joinBtn">Claim my piece</button>
       <p class="msg" id="joinMsg"></p>
     </form>
-    <p class="private">Your email and goal stay private. Only your nickname shows on the bulb.</p>
+    <p class="private">Your email always stays private. Your goal stays private unless you tick the box.</p>
     <hr class="sep">
     <button class="linkbtn" type="button" id="showSignin">Already joined? Check in here</button>
     <form id="signinForm" class="hidden" novalidate style="margin-top:14px">
@@ -198,7 +222,6 @@
       <p style="margin:0;font-size:14px;color:var(--muted)">Your check-in code</p>
       <div class="code" id="wCode"></div>
       <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">Screenshot this. You'll need it with your email to check in from another phone.</p>
-      <a id="chatLink" class="btn btn-ghost hidden" style="display:block;text-align:center;text-decoration:none;margin-top:12px" target="_blank" rel="noopener">Join the group chat</a>
       <hr class="sep">
     </div>
 
@@ -213,7 +236,11 @@
     </form>
     <div id="ciDone" class="hidden"><span class="done-badge">✦ Today's piece is lit</span></div>
     <p class="msg" id="ciMsg"></p>
-    <p style="margin:16px 0 0;font-size:13px;color:var(--muted)">Signed in as <b id="meName" style="color:var(--text)"></b>. <button class="linkbtn" type="button" id="signout">Not you?</button></p>
+    <a class="btn btn-ghost hidden" id="chatBtn2" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;margin-top:14px">Join the group chat</a>
+    <hr class="sep">
+    <label class="check" style="margin:0"><input type="checkbox" id="mePublic"><span>Show my goal on the Goals tab</span></label>
+    <p class="msg" id="prefMsg" style="margin-top:6px"></p>
+    <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Signed in as <b id="meName" style="color:var(--text)"></b>. <button class="linkbtn" type="button" id="signout">Not you?</button></p>
   </section>
 
   <section class="how">
@@ -224,9 +251,41 @@
       <li><span>3</span><div><b>Log your 21 minutes before midnight Central.</b> Your piece lights up for that day. Once the clock runs out, that day closes.</div></li>
     </ol>
   </section>
-
-  <footer>Starts Monday, December 7 at 12:00 AM Central · Ends Sunday, December 27</footer>
 </main>
+
+<div class="page-foot">
+  <button type="button" class="optout-link" id="optoutOpen">Opt out</button>
+  <span>Dec 7 to Dec 27 · Central time</span>
+</div>
+
+<!-- OPT-OUT DIALOG -->
+<div class="overlay hidden" id="optoutOverlay" role="dialog" aria-modal="true" aria-labelledby="ooTitle">
+  <div class="sheet">
+    <h2 id="ooTitle">Opt out of 21 in 21</h2>
+    <p class="hint" id="ooHint" style="color:var(--muted);margin:0 0 14px;font-size:15px">Your piece will be removed from the bulb and you won't get any more challenge emails.</p>
+    <form id="ooForm" novalidate>
+      <div id="ooWho" class="hidden" style="margin:0 0 14px;font-size:14px">Opting out as <b id="ooName"></b>.</div>
+      <div id="ooCreds">
+        <div class="field"><label for="ooEmail">Email you joined with</label><input id="ooEmail" type="email" inputmode="email" autocomplete="email"></div>
+        <div class="field"><label for="ooCode">Check-in code (in your confirmation email)</label><input id="ooCode" maxlength="6" style="text-transform:uppercase;letter-spacing:3px"></div>
+        <p style="margin:-6px 0 14px"><button type="button" class="linkbtn" id="ooResend">Don't have your code? Email it to me</button></p>
+      </div>
+      <div class="field">
+        <label for="ooReason">Mind sharing why? (optional) <span class="count" id="ooCount">0/500</span></label>
+        <textarea id="ooReason" maxlength="500" placeholder="Anything that would have made it work for you"></textarea>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="ooCancel">Cancel</button>
+        <button type="submit" class="btn btn-danger" id="ooBtn">Opt me out</button>
+      </div>
+      <p class="msg" id="ooMsg"></p>
+    </form>
+    <div id="ooDone" class="hidden">
+      <p style="margin:0 0 16px">You've been opted out. Your piece has left the bulb and you won't get more challenge emails. You're welcome back anytime.</p>
+      <button type="button" class="btn btn-ghost" id="ooClose">Close</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -234,11 +293,11 @@
 
   // ===== SETTINGS =====
   var CONFIG = {
-    API_URL: "https://script.google.com/macros/s/AKfycbwoHJE5sgeC1I6UihGubH-eQFLHu_fIXWt9Ij1CjzXtm6dhhiePma6cwZhaEUIUiqP2/exec",
+    API_URL: "https://script.google.com/macros/s/AKfycbwoHJE5sgeC1I6UihGubH-eQFLHu_fIXWt9Ij1CjzXtm6dhhiePma6cwZhaEUIUiqP2/exec",   // Google Apps Script Web app URL
     START_MS: Date.UTC(2026, 11, 7, 6), // Mon Dec 7, 2026, 12:00 AM Central (UTC-6)
     DAYS: 21,
     MIN_PIECES: 10,                     // the bulb starts with this many pieces; every sign-up after that adds one
-    GROUP_CHAT_URL: "https://ig.me/j/EcUaV5mNgcHFn2oe/"
+    GROUP_CHAT_URL: "https://ig.me/j/EcUaV5mNgcHFn2oe/"   // group chat invite link
   };
   var DAY_MS = 86400000;
   var PREVIEW = !CONFIG.API_URL;
@@ -246,15 +305,16 @@
 
   // ===== STATE =====
   var st = { participants: [], checkins: {} };
-  var offset = 0;           // server time minus device time
+  var active = [];          // participants in the bulb, oldest first
+  var pieceOf = {};         // participant slot -> piece index
+  var offset = 0;
   var me = loadMe();
   var view = null;          // "joined" or day number
-  var selectedSlot = null;
+  var selectedSlot = null;  // participant slot, or -1 for an open piece
   var zoom = 1;
-  var geo = null;           // bulb geometry
+  var geo = null;
   var pieceEls = [], nameEls = [];
 
-  // ===== UTIL =====
   function $(id) { return document.getElementById(id); }
   function now() { return Date.now() + offset; }
   function currentDay(t) {
@@ -266,8 +326,15 @@
   function loadMe() { try { return JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { return null; } }
   function saveMe(v) { me = v; try { v ? localStorage.setItem(LS_KEY, JSON.stringify(v)) : localStorage.removeItem(LS_KEY); } catch (e) {} }
   function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  function shuffle(arr, rnd) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
   function setMsg(el, text, kind) { el.textContent = text || ""; el.className = "msg" + (kind ? " " + kind : ""); }
+  function setState(participants, checkins) {
+    st.participants = participants || [];
+    st.checkins = checkins || {};
+    active = st.participants.slice().sort(function (a, b) { return a.s - b.s; });
+    pieceOf = {};
+    active.forEach(function (p, i) { pieceOf[p.s] = i; });
+  }
+  function owner(slot) { return active[pieceOf[slot]] || null; }
 
   // ===== API =====
   function apiGet() {
@@ -290,28 +357,46 @@
     var q = new URLSearchParams(location.search);
     if (q.get("at")) { var t = Date.parse(q.get("at")); if (!isNaN(t)) offset = t - Date.now(); }
     var names = ["Tolu", "Ada", "Kemi", "Zainab", "Ife", "Chidi", "Bisi", "Amaka", "Seyi", "Nneka", "Dami", "Yemi", "Ngozi", "Femi", "Lola", "Uche", "Temi", "Sade", "Kunle", "Ebun", "Maya", "Jordan", "Priya", "Grace", "Leah", "Sam", "Nia", "Hana", "Rosa", "Zara"];
-    var rnd = mulberry32(42), n = Number(q.get("n") || 150), P = [], C = {};
-    for (var i = 0; i < n; i++) P.push({ s: i, n: names[i % names.length] + (i >= names.length ? Math.floor(i / names.length) + 1 : "") });
+    var goals = ["Finish the first draft of my book proposal", "Ship my portfolio site", "Apply to 10 product roles", "Record 5 YouTube videos", "Launch my hair business page", "Study for the PE exam", "Build my first app"];
+    var rnd = mulberry32(42), n = Number(q.get("n") || 0), P = [], C = {};
+    for (var i = 0; i < n; i++) {
+      var p = { s: i, n: names[i % names.length] + (i >= names.length ? Math.floor(i / names.length) + 1 : "") };
+      if (rnd() < 0.5) p.g = goals[i % goals.length];
+      P.push(p);
+    }
     var day = currentDay(now());
     for (var d = 1; d <= Math.min(day, CONFIG.DAYS); d++) {
       C[d] = []; for (var k = 0; k < n; k++) if (rnd() < (d === day ? 0.35 : 0.62)) C[d].push(k);
     }
     pv = { participants: P, checkins: C, users: {} };
   }
-  function previewState() { return { ok: true, now: Date.now() + offset, participants: pv.participants.slice(), checkins: JSON.parse(JSON.stringify(pv.checkins)) }; }
+  function previewState() { return { ok: true, now: Date.now() + offset, participants: JSON.parse(JSON.stringify(pv.participants)), checkins: JSON.parse(JSON.stringify(pv.checkins)) }; }
   function previewPost(b) {
     var email = String(b.email || "").trim().toLowerCase();
-    if (b.action === "join") {
-      if (pv.users[email]) return { ok: false, message: "This email has already joined. Use \"Already joined?\" below to check in." };
-      var slot = pv.participants.length, code = "PREV" + pad(slot % 100);
-      pv.participants.push({ s: slot, n: String(b.nickname).slice(0, 16) });
-      pv.users[email] = { slot: slot, code: code, nickname: b.nickname };
-      return { ok: true, slot: slot, code: code, nickname: b.nickname };
-    }
     var u = pv.users[email];
+    if (b.action === "join") {
+      if (u && !u.out) return { ok: false, message: "This email has already joined. Use \"Already joined?\" below to check in." };
+      var slot = u ? u.slot : pv.participants.reduce(function (m, p) { return Math.max(m, p.s + 1); }, 0);
+      var code = u ? u.code : "PREV" + pad(slot % 100);
+      var rec = { s: slot, n: String(b.nickname).slice(0, 16) }; if (b.goalPublic) rec.g = b.goal;
+      pv.participants.push(rec);
+      pv.users[email] = { slot: slot, code: code, nickname: b.nickname, goal: b.goal, pub: !!b.goalPublic };
+      return { ok: true, slot: slot, code: code, nickname: b.nickname, goalPublic: !!b.goalPublic };
+    }
     if (b.action === "resend") return { ok: true, message: "If that email has joined, your code is on its way." };
-    if (!u || u.code !== String(b.code || "").toUpperCase()) return { ok: false, message: "That email and code do not match." };
-    if (b.action === "verify") return { ok: true, slot: u.slot, nickname: u.nickname };
+    if (!u || u.code !== String(b.code || "").toUpperCase()) return { ok: false, error: "auth", message: "That email and code do not match." };
+    if (u.out) return { ok: false, error: "opted_out", message: "This email opted out. You can join again with the form above." };
+    if (b.action === "verify") return { ok: true, slot: u.slot, nickname: u.nickname, goalPublic: u.pub };
+    if (b.action === "prefs") {
+      u.pub = !!b.goalPublic;
+      pv.participants.forEach(function (p) { if (p.s === u.slot) { if (u.pub) p.g = u.goal; else delete p.g; } });
+      return { ok: true, goalPublic: u.pub };
+    }
+    if (b.action === "optout") {
+      u.out = true;
+      pv.participants = pv.participants.filter(function (p) { return p.s !== u.slot; });
+      return { ok: true };
+    }
     if (b.action === "checkin") {
       var d = currentDay(now());
       if (d < 1) return { ok: false, message: "Check-ins open when the challenge starts." };
@@ -435,104 +520,132 @@
 
   var SVGNS = "http://www.w3.org/2000/svg";
   function el(name, attrs, parent) { var e = document.createElementNS(SVGNS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function stop(parent, offset, color, opacity) { var a = { offset: offset, "stop-color": color }; if (opacity != null) a["stop-opacity"] = opacity; el("stop", a, parent); }
 
   function drawBulb() {
-    var need = Math.max(CONFIG.MIN_PIECES, st.participants.reduce(function (m, p) { return Math.max(m, p.s + 1); }, 0));
+    var need = Math.max(CONFIG.MIN_PIECES, active.length);
     if (geo && geo.n === need) return;
     geo = buildGeometry(need);
     var svg = $("bulb");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var defs = el("defs", {}, svg);
     var lg = el("radialGradient", { id: "litGrad", cx: "50%", cy: "40%", r: "70%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#FFF3C4" }, lg);
-    el("stop", { offset: "60%", "stop-color": "#FFD45E" }, lg);
-    el("stop", { offset: "100%", "stop-color": "#F5B53C" }, lg);
+    stop(lg, "0%", "#FFF6CF"); stop(lg, "60%", "#FFD45E"); stop(lg, "100%", "#F2AE2E");
     var halo = el("radialGradient", { id: "halo", cx: "50%", cy: "50%", r: "50%" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#FFC94D", "stop-opacity": ".55" }, halo);
-    el("stop", { offset: "55%", "stop-color": "#FF7AAE", "stop-opacity": ".12" }, halo);
-    el("stop", { offset: "100%", "stop-color": "#8B6CFF", "stop-opacity": "0" }, halo);
+    stop(halo, "0%", "#FFC94D", ".55"); stop(halo, "55%", "#FF9EC4", ".14"); stop(halo, "100%", "#B9A6FF", "0");
     var fl = el("filter", { id: "glow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
-    el("feGaussianBlur", { stdDeviation: "1.2", result: "b" }, fl);
+    el("feGaussianBlur", { stdDeviation: "1.1", result: "b" }, fl);
     var m = el("feMerge", {}, fl); el("feMergeNode", { in: "b" }, m); el("feMergeNode", { in: "SourceGraphic" }, m);
     var cp = el("clipPath", { id: "glassClip" }, defs); el("path", { d: GLASS }, cp);
     var glassFill = el("linearGradient", { id: "glassFill", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#2A2342" }, glassFill);
-    el("stop", { offset: "100%", "stop-color": "#17132A" }, glassFill);
+    stop(glassFill, "0%", "#F4F0FD"); stop(glassFill, "100%", "#E8E1F7");
     var metal = el("linearGradient", { id: "metal", x1: "0", y1: "0", x2: "1", y2: "0" }, defs);
-    el("stop", { offset: "0%", "stop-color": "#3B3452" }, metal);
-    el("stop", { offset: "45%", "stop-color": "#7A7196" }, metal);
-    el("stop", { offset: "100%", "stop-color": "#2E2842" }, metal);
+    stop(metal, "0%", "#B9B2CB"); stop(metal, "45%", "#EEEBF4"); stop(metal, "100%", "#A7A0BB");
 
     el("circle", { id: "haloCircle", cx: 200, cy: 200, r: 200, fill: "url(#halo)", opacity: "0" }, svg);
     el("path", { d: GLASS, fill: "url(#glassFill)" }, svg);
     var g = el("g", { "clip-path": "url(#glassClip)" }, svg);
-    pieceEls = []; nameEls = [];
     var gNames = el("g", { "clip-path": "url(#glassClip)" });
-    geo.order.forEach(function (cell, slot) {
-      var p = el("path", { d: cell.d, "class": "pc", "data-slot": slot }, g);
-      var t = el("text", { x: f(cell.cx), y: f(cell.cy), "class": "pname" }, gNames);
-      pieceEls.push(p); nameEls.push(t);
+    pieceEls = []; nameEls = [];
+    geo.order.forEach(function (cell, i) {
+      pieceEls.push(el("path", { d: cell.d, "class": "pc", "data-piece": i }, g));
+      nameEls.push(el("text", { x: f(cell.cx), y: f(cell.cy), "class": "pname" }, gNames));
     });
+    el("path", { d: "M92 150 C102 112 128 84 160 70", fill: "none", stroke: "rgba(255,255,255,.7)", "stroke-width": "5", "stroke-linecap": "round" }, svg);
     svg.appendChild(gNames);
-    el("path", { d: GLASS, fill: "none", stroke: "rgba(220,210,255,.35)", "stroke-width": "2" }, svg);
-    el("path", { d: "M92 150 C102 112 128 84 160 70", fill: "none", stroke: "rgba(255,255,255,.22)", "stroke-width": "5", "stroke-linecap": "round" }, svg);
-    // screw base
+    el("path", { d: GLASS, fill: "none", stroke: "rgba(91,63,208,.38)", "stroke-width": "2" }, svg);
     [424, 446, 468].forEach(function (y) { el("rect", { x: 140, y: y, width: 120, height: 18, rx: 7, fill: "url(#metal)" }, svg); });
-    el("path", { d: "M152 490 L248 490 L228 508 Q200 516 172 508 Z", fill: "#2E2842" }, svg);
+    el("path", { d: "M152 490 L248 490 L228 508 Q200 516 172 508 Z", fill: "#8F88A6" }, svg);
   }
   $("bulb").addEventListener("click", function (e) {
-    var s = e.target && e.target.getAttribute && e.target.getAttribute("data-slot");
+    var s = e.target && e.target.getAttribute && e.target.getAttribute("data-piece");
     if (s === null || s === undefined) return;
-    selectedSlot = Number(s); paint(); showInfo();
+    var o = active[Number(s)];
+    selectedSlot = o ? o.s : -1; paint(); showInfo();
   });
 
   // ===== RENDER =====
-  function litSet() {
-    var set = {};
-    if (view === "joined") st.participants.forEach(function (p) { set[p.s] = 1; });
-    else (st.checkins[view] || []).forEach(function (s) { set[s] = 1; });
-    return set;
+  function isLit(o) {
+    if (!o) return false;
+    if (view === "joined") return true;
+    return (st.checkins[view] || []).indexOf(o.s) >= 0;
   }
   function paint() {
     drawBulb();
-    var names = {}; st.participants.forEach(function (p) { names[p.s] = p.n; });
-    var lit = litSet(), litCount = 0;
+    var litCount = 0;
     for (var i = 0; i < pieceEls.length; i++) {
-      var claimed = i in names, on = !!lit[i] && claimed;
+      var o = active[i], on = isLit(o);
       if (on) litCount++;
-      var cls = "pc" + (claimed ? " claimed" : "") + (on ? " lit" : "") + (me && me.slot === i ? " mine" : "") + (selectedSlot === i ? " sel" : "");
+      var cls = "pc" + (o ? " claimed" : "") + (on ? " lit" : "") + (me && o && me.slot === o.s ? " mine" : "") + (o && selectedSlot === o.s ? " sel" : "");
       pieceEls[i].setAttribute("class", cls);
-      var label = claimed ? names[i] : "", cell = geo.order[i];
+      var label = o ? o.n : "", cell = geo.order[i];
       var fsz = Math.max(1.8, Math.min(cell.h * 0.26, 26, cell.w * 0.8 / (Math.max(3, label.length) * 0.62)));
       nameEls[i].setAttribute("font-size", fsz.toFixed(2));
       nameEls[i].textContent = label;
       nameEls[i].setAttribute("class", "pname" + (on ? " on" : ""));
     }
-    var joined = st.participants.length;
+    var joined = active.length;
     var frac = view === "joined" ? Math.min(1, joined / 250) : litCount / Math.max(joined, 1);
-    var h = $("haloCircle"); if (h) h.setAttribute("opacity", (0.15 + 0.85 * Math.min(1, frac)).toFixed(2));
+    var h = $("haloCircle"); if (h) h.setAttribute("opacity", (0.2 + 0.8 * Math.min(1, frac)).toFixed(2));
     var stat = $("stat");
     stat.textContent = "";
     var b = document.createElement("b");
     if (view === "joined") { b.textContent = joined; stat.appendChild(b); stat.appendChild(document.createTextNode(joined < geo.order.length ? " of the first " + geo.order.length + " pieces claimed" : (joined === 1 ? " person" : " people") + " in the bulb")); }
     else { b.textContent = litCount; stat.appendChild(b); stat.appendChild(document.createTextNode(" of " + joined + " lit on Day " + view)); }
+    renderGoals();
+  }
+  function litDays(slot) {
+    var day = currentDay(now()), n = 0;
+    for (var d = 1; d <= Math.min(day, CONFIG.DAYS); d++) if ((st.checkins[d] || []).indexOf(slot) >= 0) n++;
+    return n;
   }
   function showInfo() {
     var info = $("info");
     info.textContent = "";
     if (selectedSlot === null) { info.textContent = "Tap a piece to see whose it is."; return; }
-    var p = null; st.participants.forEach(function (x) { if (x.s === selectedSlot) p = x; });
+    var p = owner(selectedSlot);
     if (!p) { info.textContent = "This piece is still open. Claim it below and it's yours."; return; }
     var b = document.createElement("b"); b.textContent = p.n; info.appendChild(b);
-    var day = currentDay(now()), daysSoFar = Math.min(day, CONFIG.DAYS), litDays = 0;
-    for (var d = 1; d <= daysSoFar; d++) if ((st.checkins[d] || []).indexOf(p.s) >= 0) litDays++;
-    var txt;
+    var day = currentDay(now()), sofar = Math.min(day, CONFIG.DAYS), ld = litDays(p.s), txt;
     if (day < 1) txt = " joined the challenge";
-    else if (view === "joined") txt = " · lit " + litDays + " of " + daysSoFar + " days so far";
-    else txt = ((st.checkins[view] || []).indexOf(p.s) >= 0 ? " · lit on Day " : " · not lit on Day ") + view + " · " + litDays + " of " + daysSoFar + " days so far";
+    else if (view === "joined") txt = " · lit " + ld + " of " + sofar + " days so far";
+    else txt = ((st.checkins[view] || []).indexOf(p.s) >= 0 ? " · lit on Day " : " · not lit on Day ") + view + " · " + ld + " of " + sofar + " days so far";
     if (me && me.slot === p.s) txt += " (you)";
     info.appendChild(document.createTextNode(txt));
+    if (p.g) { var g = document.createElement("span"); g.className = "g"; g.textContent = "Goal: " + p.g; info.appendChild(g); }
   }
+  function renderGoals() {
+    var list = $("goalsList"), shown = active.filter(function (p) { return p.g; }).slice().reverse();
+    $("vGoals").textContent = "Goals" + (shown.length ? " (" + shown.length + ")" : "");
+    $("goalsStat").textContent = shown.length ? shown.length + " of " + active.length + " people are sharing their goal" : "";
+    list.textContent = "";
+    if (!shown.length) {
+      var e = document.createElement("div"); e.className = "goals-empty";
+      e.textContent = "No shared goals yet. Tick \"Show my goal\" when you join and yours will appear here.";
+      list.appendChild(e); return;
+    }
+    var day = currentDay(now());
+    shown.forEach(function (p) {
+      var card = document.createElement("div"); card.className = "goal" + (me && me.slot === p.s ? " me" : "");
+      var who = document.createElement("div"); who.className = "who";
+      var nm = document.createElement("strong"); nm.textContent = p.n + (me && me.slot === p.s ? " (you)" : "");
+      var meta = document.createElement("span");
+      meta.textContent = day >= 1 ? "lit " + litDays(p.s) + " of " + Math.min(day, CONFIG.DAYS) + " days" : "";
+      who.appendChild(nm); who.appendChild(meta);
+      var g = document.createElement("p"); g.textContent = p.g;
+      card.appendChild(who); card.appendChild(g); list.appendChild(card);
+    });
+  }
+  function setPanel(which) {
+    var goals = which === "goals";
+    $("bulbView").classList.toggle("hidden", goals);
+    $("goalsView").classList.toggle("hidden", !goals);
+    $("vBulb").classList.toggle("on", !goals); $("vGoals").classList.toggle("on", goals);
+    $("vBulb").setAttribute("aria-selected", String(!goals)); $("vGoals").setAttribute("aria-selected", String(goals));
+  }
+  $("vBulb").addEventListener("click", function () { setPanel("bulb"); });
+  $("vGoals").addEventListener("click", function () { setPanel("goals"); });
+
   function renderTabs() {
     var day = currentDay(now()), tabs = $("tabs");
     if (view === null) view = day >= 1 ? Math.min(day, CONFIG.DAYS) : "joined";
@@ -592,18 +705,21 @@
   var lastMeKey = "";
   function renderMe() {
     var joinP = $("joinPanel"), meP = $("mePanel");
+    $("heroJoin").textContent = me ? "Go to my check-in" : "Join the challenge";
+    $("heroJoin").setAttribute("href", me ? "#mePanel" : "#joinPanel");
     if (!me) { joinP.classList.remove("hidden"); meP.classList.add("hidden"); lastMeKey = ""; return; }
     joinP.classList.add("hidden"); meP.classList.remove("hidden");
     var day = currentDay(now()), done = day >= 1 && day <= CONFIG.DAYS && (st.checkins[day] || []).indexOf(me.slot) >= 0;
-    var key = day + "|" + done + "|" + me.slot;
+    var key = day + "|" + done + "|" + me.slot + "|" + !!me.goalPublic;
     if (key === lastMeKey) return;
     lastMeKey = key;
     $("meName").textContent = me.nickname;
+    $("mePublic").checked = !!me.goalPublic;
     var title = $("ciTitle"), hint = $("ciHint"), form = $("ciForm"), doneEl = $("ciDone");
     form.classList.add("hidden"); doneEl.classList.add("hidden");
     if (day === 0) {
       title.textContent = "Check-ins open December 7";
-      hint.textContent = "Come back on day 1 to log your first action. Your piece is already lit on the Joined tab.";
+      hint.textContent = "Come back on day 1 to log your first 21 minutes. Your piece is already lit on the Joined tab.";
     } else if (day > CONFIG.DAYS) {
       title.textContent = "You made it to the end";
       hint.textContent = "Tap through the days above to see your piece across all " + CONFIG.DAYS + " days.";
@@ -618,29 +734,37 @@
     }
   }
 
+  // ===== GROUP CHAT (always visible when a link is set) =====
+  if (CONFIG.GROUP_CHAT_URL && /^https:\/\//.test(CONFIG.GROUP_CHAT_URL)) {
+    ["chatBtn", "chatBtn2"].forEach(function (id) { var a = $(id); a.href = CONFIG.GROUP_CHAT_URL; a.classList.remove("hidden"); });
+  }
+
   // ===== FORMS =====
   function counter(input, out, max) { function u() { out.textContent = input.value.length + "/" + max; } input.addEventListener("input", u); u(); }
   counter($("nick"), $("nickCount"), 16);
   counter($("goal"), $("goalCount"), 200);
   counter($("ciNote"), $("noteCount"), 280);
+  counter($("ooReason"), $("ooCount"), 500);
 
   $("joinForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var msg = $("joinMsg"), btn = $("joinBtn");
-    var nickname = $("nick").value.trim(), email = $("email").value.trim(), goal = $("goal").value.trim();
+    var nickname = $("nick").value.trim(), email = $("email").value.trim(), goal = $("goal").value.trim(), pub = $("goalPublic").checked;
     if (!nickname) return setMsg(msg, "Add a nickname.", "err");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setMsg(msg, "That email doesn't look right.", "err");
     if (!goal) return setMsg(msg, "Tell us the goal you're working towards.", "err");
     btn.disabled = true; btn.textContent = "Claiming your piece…"; setMsg(msg, "");
-    apiPost({ action: "join", nickname: nickname, email: email, goal: goal }).then(function (r) {
+    apiPost({ action: "join", nickname: nickname, email: email, goal: goal, goalPublic: pub }).then(function (r) {
       if (!r || !r.ok) { setMsg(msg, (r && r.message) || "Something went wrong. Try again.", "err"); return; }
-      saveMe({ email: email.toLowerCase(), code: r.code, slot: r.slot, nickname: r.nickname });
-      if (!st.participants.some(function (p) { return p.s === r.slot; })) st.participants.push({ s: r.slot, n: r.nickname });
+      saveMe({ email: email.toLowerCase(), code: r.code, slot: r.slot, nickname: r.nickname, goalPublic: !!r.goalPublic });
+      if (!st.participants.some(function (p) { return p.s === r.slot; })) {
+        var rec = { s: r.slot, n: r.nickname }; if (r.goalPublic) rec.g = goal;
+        setState(st.participants.concat([rec]), st.checkins);
+      }
       $("wName").textContent = r.nickname;
       $("wCode").textContent = r.code;
-      if (CONFIG.GROUP_CHAT_URL && /^https:\/\//.test(CONFIG.GROUP_CHAT_URL)) { var a = $("chatLink"); a.href = CONFIG.GROUP_CHAT_URL; a.classList.remove("hidden"); }
       $("welcome").classList.remove("hidden");
-      view = currentDay(now()) >= 1 ? view : "joined";
+      if (currentDay(now()) < 1) view = "joined";
       selectedSlot = r.slot; lastMeKey = "";
       renderTabs(); paint(); showInfo(); renderMe();
       focusMine();
@@ -658,7 +782,7 @@
     btn.disabled = true;
     apiPost({ action: "verify", email: email, code: code }).then(function (r) {
       if (!r || !r.ok) { setMsg(msg, (r && r.message) || "That email and code don't match.", "err"); return; }
-      saveMe({ email: email, code: code, slot: r.slot, nickname: r.nickname });
+      saveMe({ email: email, code: code, slot: r.slot, nickname: r.nickname, goalPublic: !!r.goalPublic });
       selectedSlot = r.slot; lastMeKey = "";
       paint(); showInfo(); renderMe(); focusMine();
     }).catch(function () { setMsg(msg, NET_ERR, "err"); }).then(function () { btn.disabled = false; });
@@ -676,7 +800,7 @@
     btn.disabled = true; btn.textContent = "Lighting your piece…"; setMsg(msg, "");
     apiPost({ action: "checkin", email: me.email, code: me.code, note: $("ciNote").value.trim() }).then(function (r) {
       if (!r || !r.ok) {
-        if (r && r.error === "auth") { saveMe(null); }
+        if (r && (r.error === "auth" || r.error === "opted_out")) { saveMe(null); }
         setMsg(msg, (r && r.message) || "Something went wrong. Try again.", "err"); return;
       }
       var list = st.checkins[r.day] = st.checkins[r.day] || [];
@@ -691,7 +815,60 @@
       .then(function () { btn.disabled = false; btn.textContent = "Log today's 21 minutes"; });
   });
 
+  $("mePublic").addEventListener("change", function () {
+    var box = this, want = box.checked, msg = $("prefMsg");
+    box.disabled = true; setMsg(msg, "Saving…");
+    apiPost({ action: "prefs", email: me.email, code: me.code, goalPublic: want }).then(function (r) {
+      if (!r || !r.ok) { box.checked = !want; setMsg(msg, (r && r.message) || "Couldn't save. Try again.", "err"); return; }
+      me.goalPublic = !!r.goalPublic; saveMe(me);
+      setMsg(msg, want ? "Your goal now shows on the Goals tab." : "Your goal is private now.", "ok");
+      refresh();
+    }).catch(function () { box.checked = !want; setMsg(msg, NET_ERR, "err"); })
+      .then(function () { box.disabled = false; });
+  });
+
   $("signout").addEventListener("click", function () { saveMe(null); $("welcome").classList.add("hidden"); selectedSlot = null; paint(); showInfo(); renderMe(); });
+
+  // ===== OPT OUT =====
+  function openOptout() {
+    $("ooForm").classList.remove("hidden"); $("ooDone").classList.add("hidden");
+    setMsg($("ooMsg"), ""); $("ooReason").value = ""; $("ooCount").textContent = "0/500";
+    var signed = !!me;
+    $("ooWho").classList.toggle("hidden", !signed);
+    $("ooCreds").classList.toggle("hidden", signed);
+    if (signed) $("ooName").textContent = me.nickname;
+    $("optoutOverlay").classList.remove("hidden");
+  }
+  function closeOptout() { $("optoutOverlay").classList.add("hidden"); }
+  $("optoutOpen").addEventListener("click", openOptout);
+  $("ooCancel").addEventListener("click", closeOptout);
+  $("ooClose").addEventListener("click", closeOptout);
+  $("optoutOverlay").addEventListener("click", function (e) { if (e.target === this) closeOptout(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeOptout(); });
+  $("ooResend").addEventListener("click", function () {
+    var email = $("ooEmail").value.trim(), msg = $("ooMsg");
+    if (!email) return setMsg(msg, "Enter the email you joined with first.", "err");
+    apiPost({ action: "resend", email: email }).then(function (r) { setMsg(msg, (r && r.message) || "Sent.", "ok"); })
+      .catch(function () { setMsg(msg, NET_ERR, "err"); });
+  });
+  $("ooForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = $("ooMsg"), btn = $("ooBtn");
+    var email = me ? me.email : $("ooEmail").value.trim().toLowerCase();
+    var code = me ? me.code : $("ooCode").value.trim().toUpperCase();
+    if (!email || !code) return setMsg(msg, "Enter your email and check-in code.", "err");
+    btn.disabled = true; setMsg(msg, "");
+    apiPost({ action: "optout", email: email, code: code, reason: $("ooReason").value.trim() }).then(function (r) {
+      if (!r || !r.ok) { setMsg(msg, (r && r.message) || "Something went wrong. Try again.", "err"); return; }
+      var slot = me && me.email === email ? me.slot : null;
+      if (me && me.email === email) saveMe(null);
+      if (slot !== null) setState(st.participants.filter(function (p) { return p.s !== slot; }), st.checkins);
+      $("welcome").classList.add("hidden"); selectedSlot = null; lastMeKey = "";
+      paint(); showInfo(); renderMe();
+      $("ooForm").classList.add("hidden"); $("ooDone").classList.remove("hidden");
+      refresh();
+    }).catch(function () { setMsg(msg, NET_ERR, "err"); }).then(function () { btn.disabled = false; });
+  });
 
   // ===== ZOOM =====
   function applyZoom(center) {
@@ -710,9 +887,9 @@
   $("zoomIn").addEventListener("click", function () { var c = viewCenter(); zoom = Math.min(4, zoom + 1); applyZoom(c); });
   $("zoomOut").addEventListener("click", function () { var c = viewCenter(); zoom = Math.max(1, zoom - 1); applyZoom(c); });
   function focusMine() {
-    if (!me || !geo || !geo.order[me.slot]) return;
-    var cell = geo.order[me.slot];
-    var n = geo.order.length;
+    if (!me || !geo || !(me.slot in pieceOf)) return;
+    setPanel("bulb");
+    var cell = geo.order[pieceOf[me.slot]], n = geo.order.length;
     zoom = Math.max(zoom, n >= 80 ? 3 : n >= 30 ? 2 : 1);
     applyZoom(zoom > 1 ? [cell.cx / 400, cell.cy / 520] : null);
     $("bulbScroll").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -723,16 +900,17 @@
     return apiGet().then(function (r) {
       if (!r || !r.ok) return;
       if (typeof r.now === "number" && !PREVIEW) offset = r.now - Date.now();
-      st.participants = r.participants || [];
-      st.checkins = r.checkins || {};
-      if (me && !st.participants.some(function (p) { return p.s === me.slot; }) && !PREVIEW) {
-        // keep local piece visible until the server catches up
-        st.participants.push({ s: me.slot, n: me.nickname });
+      var parts = r.participants || [];
+      if (me && !PREVIEW && !parts.some(function (p) { return p.s === me.slot; }) && lastJoinAt && Date.now() - lastJoinAt < 30000) {
+        parts = parts.concat([{ s: me.slot, n: me.nickname }]); // server cache may lag a few seconds
       }
+      setState(parts, r.checkins);
       lastMeKey = "";
       renderTabs(); paint(); showInfo(); renderMe();
-    }).catch(function () { /* try again on the next cycle */ });
+    }).catch(function () { /* try again next cycle */ });
   }
+  var lastJoinAt = 0;
+  $("joinForm").addEventListener("submit", function () { lastJoinAt = Date.now(); }, true);
 
   if (PREVIEW) { previewInit(); $("previewBanner").classList.remove("hidden"); }
   applyZoom();
