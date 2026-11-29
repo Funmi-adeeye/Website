@@ -134,7 +134,7 @@
 
   <p class="eyebrow">21-day challenge · with <b>Funmilayo Adeeye</b></p>
   <h1><span class="glow">21</span> in 21</h1>
-  <p class="lede">Pick one goal. Give it 21 focused minutes every day for 21 days. Everyone who joins adds a piece to the bulb, and every day you log your 21 minutes, your piece lights up.</p>
+  <p class="lede">Pick a goal. Commit 21mins for 21 days. Your puzzle piece lights up every day you act.</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="#joinPanel" id="heroJoin">Join the challenge</a>
     <a class="btn btn-ghost hidden" id="chatBtn" target="_blank" rel="noopener">Join the group chat</a>
@@ -590,7 +590,10 @@
     var stat = $("stat");
     stat.textContent = "";
     var b = document.createElement("b");
-    if (view === "joined") { b.textContent = joined; stat.appendChild(b); stat.appendChild(document.createTextNode(joined < geo.order.length ? " of the first " + geo.order.length + " pieces claimed" : (joined === 1 ? " person" : " people") + " in the bulb")); }
+    if (view === "joined") {
+      if (joined === 0) { stat.textContent = "Be the first goal getter to join"; }
+      else { b.textContent = joined; stat.appendChild(b); stat.appendChild(document.createTextNode(joined === 1 ? " goal getter already joined" : " goal getters already joined")); }
+    }
     else { b.textContent = litCount; stat.appendChild(b); stat.appendChild(document.createTextNode(" of " + joined + " lit on Day " + view)); }
     renderGoals();
   }
