@@ -255,8 +255,8 @@
     <h2>How it works</h2>
     <ol>
       <li><span>1</span><div><b>Add your piece.</b> Pick a nickname and name the one goal you'll work on for 21 days. Your piece joins the bulb right away.</div></li>
-      <li><span>2</span><div><b>Put in 21 minutes every day.</b> Daily reminders in the group chat and live sessions on Instagram keep you going.</div></li>
-      <li><span>3</span><div><b>Log your 21 minutes before midnight Central.</b> Your piece lights up for that day. Once the clock runs out, that day closes.</div></li>
+      <li><span>2</span><div><b>Put in 21 minutes every day.</b> Updates and reminders are shared in the group chat, so join it from the button at the top.</div></li>
+      <li><span>3</span><div><b>Log your 21 minutes before midnight Central time.</b> Your piece lights up for that day. Once the clock runs out, that day closes.</div></li>
     </ol>
   </section>
 </main>
@@ -302,7 +302,7 @@
   // ===== SETTINGS =====
   var CONFIG = {
     API_URL: "https://script.google.com/macros/s/AKfycbxAQR31rYuZVPL8x_aLQuiI6yZ3XxI4a1sLz7UlBbP51qjlFKPmetzVmTfHnwTBOx7p/exec",   // Google Apps Script Web app URL
-    START_MS: Date.UTC(2026, 11, 7, 6), // Mon Dec 7, 2026, 12:00 AM Central (UTC-6)
+    START_MS: Date.UTC(2026, 11, 7, 6), // Mon Dec 7, 2026, 12:00 AM Central time (UTC-6)
     DAYS: 21,
     MIN_PIECES: 10,                     // the bulb starts with this many pieces; every sign-up after that adds one
     TEST: false,                        // true only on the test copy of this page
@@ -711,7 +711,7 @@
       var dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
       label = "Challenge starts in";
       digits = dd + '<span class="u">d</span>' + pad(hh) + '<span class="u">h</span>' + pad(mm) + '<span class="u">m</span>' + pad(ss) + '<span class="u">s</span>';
-      sub = "Monday, Dec 7 · 12:00 AM Central";
+      sub = "Monday, Dec 7 · 12:00 AM Central time";
       var local = tz(CONFIG.START_MS, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       var central = tz(CONFIG.START_MS, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
       if (local && central && local !== central) sub += " (" + local + " your time)";
@@ -720,10 +720,10 @@
       var end = CONFIG.START_MS + day * DAY_MS, left = Math.max(0, Math.floor((end - t) / 1000));
       label = "Day " + day + " of " + CONFIG.DAYS + " · today's check-in closes in";
       digits = pad(Math.floor(left / 3600)) + '<span class="u">h</span>' + pad(Math.floor(left % 3600 / 60)) + '<span class="u">m</span>' + pad(left % 60) + '<span class="u">s</span>';
-      sub = "Closes at midnight Central. A new day opens right after.";
+      sub = "Closes at midnight Central time. A new day opens right after.";
       var localEnd = tz(end, { hour: "numeric", minute: "2-digit" });
       var centralEnd = tz(end, { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
-      if (localEnd && centralEnd && localEnd !== centralEnd) sub = "Closes at midnight Central (" + localEnd + " your time).";
+      if (localEnd && centralEnd && localEnd !== centralEnd) sub = "Closes at midnight Central time (" + localEnd + " your time).";
       pct = 100 - (end - t) / DAY_MS * 100;
     } else {
       label = "The challenge is complete"; digits = CONFIG.DAYS + " / " + CONFIG.DAYS; sub = "Thank you for showing up."; pct = 100;
@@ -761,7 +761,7 @@
       hint.textContent = "Tap through the days above to see your piece across all " + CONFIG.DAYS + " days.";
     } else if (done) {
       title.textContent = "Day " + day + " is done";
-      hint.textContent = "Your piece is lit for today. Come back tomorrow, the next window opens at midnight Central.";
+      hint.textContent = "Your piece is lit for today. Come back tomorrow, the next window opens at midnight Central time.";
       doneEl.classList.remove("hidden");
     } else {
       title.textContent = "Day " + day + " check-in";
@@ -937,7 +937,7 @@
     bar.className = "testbar";
     bar.innerHTML = '<b>Test copy.</b> Sign-ups and check-ins here go to the <b>Test</b> tabs in your Sheet, never the real challenge. Confirmation emails arrive marked [TEST].' +
       '<div class="tb-row"><label>Pretend it is <select id="tbDay"></select></label>' +
-      '<label>at <select id="tbTime"><option value="9">9:00 AM</option><option value="18.5">6:30 PM</option><option value="23.95">11:57 PM</option></select> Central</label>' +
+      '<label>at <select id="tbTime"><option value="9">9:00 AM</option><option value="18.5">6:30 PM</option><option value="23.95">11:57 PM</option></select> Central time</label>' +
       '<button type="button" id="tbGo">Go</button></div>' +
       '<div class="tb-row"><span>Test clock: <span class="tb-now" id="tbNow"></span></span><button type="button" class="ghost" id="tbReset">Reset test data</button></div>';
     var main = document.querySelector("main");
@@ -968,7 +968,7 @@
         paint(); showInfo(); renderMe(); refresh();
       }).catch(function () {}).then(function () { btn.disabled = false; btn.textContent = "Reset test data"; });
     });
-    setInterval(function () { $("tbNow").textContent = tz(now(), { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", timeZone: "America/Chicago" }) + " Central"; }, 1000);
+    setInterval(function () { $("tbNow").textContent = tz(now(), { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", timeZone: "America/Chicago" }) + " Central time"; }, 1000);
     go();
   }
 
