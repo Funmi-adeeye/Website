@@ -307,11 +307,12 @@
     DAYS: 21,
     MIN_PIECES: 10,                     // the bulb starts with this many pieces; every sign-up after that adds one
     TEST: true,                         // true only on the test copy of this page
+    DEMO: false,                        // true only on the demo copy (for videos): fake people, nothing saved
     GROUP_CHAT_URL: "https://ig.me/j/EcUaV5mNgcHFn2oe/"   // group chat invite link
   };
   var DAY_MS = 86400000;
   var PREVIEW = !CONFIG.API_URL;
-  var LS_KEY = CONFIG.TEST ? "21in21.test.me" : "21in21.me";
+  var LS_KEY = CONFIG.DEMO ? "21in21.demo.me" : CONFIG.TEST ? "21in21.test.me" : "21in21.me";
 
   // ===== STATE =====
   var st = { participants: [], checkins: {}, anon: [] };
@@ -383,7 +384,32 @@
 
   // ===== PREVIEW DATA (only when API_URL is empty) =====
   var pv = null;
+  function demoInit() {
+    // Day 3, mid-morning in the viewer's own time. 8 people; Day 1 has 1 missing piece, Day 2 has 2, Day 3 is full.
+    offset = dayStart(3, viewerTz()) + 10 * 3600000 + 12 * 60000 - Date.now();
+    var people = [
+      { n: "Tolu", g: "Finish the first draft of my book proposal", show: true },
+      { n: "Ada", g: "Run my first 5K", show: true },
+      { n: "Kemi", g: "Launch my online store", show: false },
+      { n: "Zainab", g: "Study for the PMP exam", show: true },
+      { n: "Chidi" },
+      { n: "Maya", g: "Post one YouTube video every week", show: false },
+      { n: "Jordan" },
+      { n: "Grace", g: "Learn conversational French", show: true }
+    ];
+    var P = [], A = [];
+    people.forEach(function (x, i) {
+      var p = { s: i, n: x.n };
+      if (x.g && x.show) p.g = x.g;
+      if (x.g && !x.show) A.push(x.g);
+      P.push(p);
+    });
+    var C = { 1: [0, 1, 2, 3, 4, 5, 7], 2: [0, 1, 2, 3, 6, 7], 3: [0, 1, 2, 3, 4, 5, 6, 7] };
+    pv = { participants: P, checkins: C, users: {}, anon: A };
+    saveMe(null); // every refresh starts a fresh take
+  }
   function previewInit() {
+    if (CONFIG.DEMO) return demoInit();
     var q = new URLSearchParams(location.search);
     if (q.get("at")) { var t = Date.parse(q.get("at")); if (!isNaN(t)) offset = t - Date.now(); }
     var names = ["Tolu", "Ada", "Kemi", "Zainab", "Ife", "Chidi", "Bisi", "Amaka", "Seyi", "Nneka", "Dami", "Yemi", "Ngozi", "Femi", "Lola", "Uche", "Temi", "Sade", "Kunle", "Ebun", "Maya", "Jordan", "Priya", "Grace", "Leah", "Sam", "Nia", "Hana", "Rosa", "Zara"];
@@ -417,7 +443,7 @@
     if (b.action === "join") {
       if (u && !u.out) return { ok: false, message: "This email has already joined. Use \"Already joined?\" below to check in." };
       var slot = u ? u.slot : pv.participants.reduce(function (m, p) { return Math.max(m, p.s + 1); }, 0);
-      var code = u ? u.code : "PREV" + pad(slot % 100);
+      var code = u ? u.code : CONFIG.DEMO ? "K7Q2MX" : "PREV" + pad(slot % 100);
       pv.participants.push({ s: slot, n: String(b.nickname).slice(0, 16) });
       var nu = pv.users[email] = { slot: slot, code: code, nickname: b.nickname, goal: b.goal };
       pvSetName(nu, b.showName);
@@ -1003,7 +1029,7 @@
   var lastJoinAt = 0;
   $("joinForm").addEventListener("submit", function () { lastJoinAt = Date.now(); }, true);
 
-  if (PREVIEW) { previewInit(); $("previewBanner").classList.remove("hidden"); }
+  if (PREVIEW) { previewInit(); if (!CONFIG.DEMO) $("previewBanner").classList.remove("hidden"); }
   if (CONFIG.TEST) buildTestBar();
   (function signInFromLink() {
     var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
