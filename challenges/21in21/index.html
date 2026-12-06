@@ -85,6 +85,7 @@
   .goal .who span { font-weight: 500; font-size: 12px; color: var(--muted); white-space: nowrap; }
   .goal p { margin: 4px 0 0; color: var(--text-2); font-size: 15px; }
   .goal.me { border-color: var(--pink); }
+  .goal.anon .who strong { color: var(--muted); font-weight: 500; font-style: italic; }
   .goals-empty { color: var(--muted); text-align: center; padding: 26px 10px; border: 1px dashed var(--line-strong); border-radius: 14px; }
 
   /* Forms */
@@ -120,6 +121,13 @@
   .optout-link { background: none; border: 0; padding: 0; color: var(--muted); font: 13px Inter, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .preview { background: #FFF0F5; color: #9C2456; border: 1px solid #F6C4D7; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
 
+  /* Test copy toolbar */
+  .testbar { background: #FFF6D6; border: 1px solid #F0D27A; border-radius: 14px; padding: 12px 14px; font-size: 14px; color: #5A4300; margin-bottom: 18px; }
+  .testbar .tb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .testbar select { font: 14px Inter, sans-serif; padding: 7px 8px; border-radius: 10px; border: 1px solid #E2C468; background: #fff; color: var(--text); }
+  .testbar button { font: 600 14px Inter, sans-serif; padding: 8px 14px; border-radius: 999px; border: 0; background: var(--text); color: #fff; cursor: pointer; }
+  .testbar button.ghost { background: transparent; color: #8A2A2A; border: 1px solid #E2B4B4; }
+  .testbar .tb-now { font-weight: 600; }
   /* Opt-out dialog */
   .overlay { position: fixed; inset: 0; background: rgba(29,26,43,.45); display: grid; place-items: end center; padding: 16px; z-index: 50; }
   @media (min-width: 600px) { .overlay { place-items: center; } }
@@ -196,11 +204,11 @@
         <label for="goal">The goal you're working towards <span class="count" id="goalCount">0/200</span></label>
         <textarea id="goal" name="goal" maxlength="200" placeholder="e.g. Finish my portfolio site and send it to 10 companies" required></textarea>
       </div>
-      <label class="check"><input type="checkbox" id="goalPublic"><span>Show my goal to other participants<small>It appears with your nickname on the Goals tab. You can change this later.</small></span></label>
+      <label class="check"><input type="checkbox" id="showName"><span>Show my name with my goal<small>Your goal appears on the Goals tab either way. Leave this unticked to share it anonymously.</small></span></label>
       <button class="btn btn-primary" type="submit" id="joinBtn">Claim my piece</button>
       <p class="msg" id="joinMsg"></p>
     </form>
-    <p class="private">Your email always stays private. Your goal stays private unless you tick the box.</p>
+    <p class="private">Your email always stays private. Your goal appears on the Goals tab, with your nickname only if you tick the box.</p>
     <hr class="sep">
     <button class="linkbtn" type="button" id="showSignin">Already joined? Check in here</button>
     <form id="signinForm" class="hidden" novalidate style="margin-top:14px">
@@ -238,7 +246,7 @@
     <p class="msg" id="ciMsg"></p>
     <a class="btn btn-ghost hidden" id="chatBtn2" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;margin-top:14px">Join the group chat</a>
     <hr class="sep">
-    <label class="check" style="margin:0"><input type="checkbox" id="mePublic"><span>Show my goal on the Goals tab</span></label>
+    <label class="check" style="margin:0"><input type="checkbox" id="mePublic"><span>Show my name with my goal on the Goals tab</span></label>
     <p class="msg" id="prefMsg" style="margin-top:6px"></p>
     <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Signed in as <b id="meName" style="color:var(--text)"></b>. <button class="linkbtn" type="button" id="signout">Not you?</button></p>
   </section>
@@ -297,14 +305,15 @@
     START_MS: Date.UTC(2026, 11, 7, 6), // Mon Dec 7, 2026, 12:00 AM Central (UTC-6)
     DAYS: 21,
     MIN_PIECES: 10,                     // the bulb starts with this many pieces; every sign-up after that adds one
+    TEST: false,                        // true only on the test copy of this page
     GROUP_CHAT_URL: "https://ig.me/j/EcUaV5mNgcHFn2oe/"   // group chat invite link
   };
   var DAY_MS = 86400000;
   var PREVIEW = !CONFIG.API_URL;
-  var LS_KEY = "21in21.me";
+  var LS_KEY = CONFIG.TEST ? "21in21.test.me" : "21in21.me";
 
   // ===== STATE =====
-  var st = { participants: [], checkins: {} };
+  var st = { participants: [], checkins: {}, anon: [] };
   var active = [];          // participants in the bulb, oldest first
   var pieceOf = {};         // participant slot -> piece index
   var offset = 0;
@@ -327,8 +336,9 @@
   function saveMe(v) { me = v; try { v ? localStorage.setItem(LS_KEY, JSON.stringify(v)) : localStorage.removeItem(LS_KEY); } catch (e) {} }
   function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function setMsg(el, text, kind) { el.textContent = text || ""; el.className = "msg" + (kind ? " " + kind : ""); }
-  function setState(participants, checkins) {
+  function setState(participants, checkins, anon) {
     st.participants = participants || [];
+    if (anon) st.anon = anon;
     st.checkins = checkins || {};
     active = st.participants.slice().sort(function (a, b) { return a.s - b.s; });
     pieceOf = {};
@@ -339,10 +349,11 @@
   // ===== API =====
   function apiGet() {
     if (PREVIEW) return Promise.resolve(previewState());
-    return fetch(CONFIG.API_URL + "?action=state&t=" + Date.now(), { redirect: "follow" }).then(function (r) { return r.json(); });
+    return fetch(CONFIG.API_URL + "?action=state" + (CONFIG.TEST ? "&test=1&at=" + Math.round(now()) : "") + "&t=" + Date.now(), { redirect: "follow" }).then(function (r) { return r.json(); });
   }
   function apiPost(payload) {
     if (PREVIEW) return Promise.resolve(previewPost(payload));
+    if (CONFIG.TEST) { payload.test = true; payload.at = Math.round(now()); }
     return fetch(CONFIG.API_URL, {
       method: "POST", redirect: "follow",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -368,9 +379,19 @@
     for (var d = 1; d <= Math.min(day, CONFIG.DAYS); d++) {
       C[d] = []; for (var k = 0; k < n; k++) if (rnd() < (d === day ? 0.35 : 0.62)) C[d].push(k);
     }
-    pv = { participants: P, checkins: C, users: {} };
+    var A = [];
+    for (var j = 0; j < n; j++) if (!P[j].g && rnd() < 0.6) A.push(goals[(j + 3) % goals.length]);
+    pv = { participants: P, checkins: C, users: {}, anon: A };
   }
-  function previewState() { return { ok: true, now: Date.now() + offset, participants: JSON.parse(JSON.stringify(pv.participants)), checkins: JSON.parse(JSON.stringify(pv.checkins)) }; }
+  function previewState() { return { ok: true, now: Date.now() + offset, participants: JSON.parse(JSON.stringify(pv.participants)), checkins: JSON.parse(JSON.stringify(pv.checkins)), anonGoals: pv.anon.slice().sort() }; }
+  function pvSetName(u, show) {
+    var i = pv.anon.indexOf(u.goal); if (i >= 0) pv.anon.splice(i, 1);
+    pv.participants.forEach(function (p) { if (p.s === u.slot) delete p.g; });
+    u.showName = !!show;
+    if (u.out) return;
+    if (u.showName) pv.participants.forEach(function (p) { if (p.s === u.slot) p.g = u.goal; });
+    else pv.anon.push(u.goal);
+  }
   function previewPost(b) {
     var email = String(b.email || "").trim().toLowerCase();
     var u = pv.users[email];
@@ -378,22 +399,21 @@
       if (u && !u.out) return { ok: false, message: "This email has already joined. Use \"Already joined?\" below to check in." };
       var slot = u ? u.slot : pv.participants.reduce(function (m, p) { return Math.max(m, p.s + 1); }, 0);
       var code = u ? u.code : "PREV" + pad(slot % 100);
-      var rec = { s: slot, n: String(b.nickname).slice(0, 16) }; if (b.goalPublic) rec.g = b.goal;
-      pv.participants.push(rec);
-      pv.users[email] = { slot: slot, code: code, nickname: b.nickname, goal: b.goal, pub: !!b.goalPublic };
-      return { ok: true, slot: slot, code: code, nickname: b.nickname, goalPublic: !!b.goalPublic };
+      pv.participants.push({ s: slot, n: String(b.nickname).slice(0, 16) });
+      var nu = pv.users[email] = { slot: slot, code: code, nickname: b.nickname, goal: b.goal };
+      pvSetName(nu, b.showName);
+      return { ok: true, slot: slot, code: code, nickname: b.nickname, showName: !!b.showName, goalShown: true, goal: b.goal };
     }
     if (b.action === "resend") return { ok: true, message: "If that email has joined, your code is on its way." };
     if (!u || u.code !== String(b.code || "").toUpperCase()) return { ok: false, error: "auth", message: "That email and code do not match." };
     if (u.out) return { ok: false, error: "opted_out", message: "This email opted out. You can join again with the form above." };
-    if (b.action === "verify") return { ok: true, slot: u.slot, nickname: u.nickname, goalPublic: u.pub };
+    if (b.action === "verify") return { ok: true, slot: u.slot, nickname: u.nickname, showName: !!u.showName, goalShown: true, goal: u.goal };
     if (b.action === "prefs") {
-      u.pub = !!b.goalPublic;
-      pv.participants.forEach(function (p) { if (p.s === u.slot) { if (u.pub) p.g = u.goal; else delete p.g; } });
-      return { ok: true, goalPublic: u.pub };
+      pvSetName(u, b.showName);
+      return { ok: true, showName: u.showName };
     }
     if (b.action === "optout") {
-      u.out = true;
+      u.out = true; var ai = pv.anon.indexOf(u.goal); if (ai >= 0) pv.anon.splice(ai, 1);
       pv.participants = pv.participants.filter(function (p) { return p.s !== u.slot; });
       return { ok: true };
     }
@@ -594,6 +614,7 @@
       if (joined === 0) { stat.textContent = "Be the first goal getter to join"; }
       else { b.textContent = joined; stat.appendChild(b); stat.appendChild(document.createTextNode(joined === 1 ? " goal getter already joined" : " goal getters already joined")); }
     }
+    else if (joined === 0) { stat.textContent = "Be the first goal getter to join"; }
     else { b.textContent = litCount; stat.appendChild(b); stat.appendChild(document.createTextNode(" of " + joined + " lit on Day " + view)); }
     renderGoals();
   }
@@ -618,25 +639,35 @@
     if (p.g) { var g = document.createElement("span"); g.className = "g"; g.textContent = "Goal: " + p.g; info.appendChild(g); }
   }
   function renderGoals() {
-    var list = $("goalsList"), shown = active.filter(function (p) { return p.g; }).slice().reverse();
-    $("vGoals").textContent = "Goals" + (shown.length ? " (" + shown.length + ")" : "");
-    $("goalsStat").textContent = shown.length ? shown.length + " of " + active.length + " people are sharing their goal" : "";
+    var list = $("goalsList");
+    var named = active.filter(function (p) { return p.g; }).slice().reverse();
+    var anon = (st.anon || []).slice();
+    var total = named.length + anon.length;
+    $("vGoals").textContent = "Goals" + (total ? " (" + total + ")" : "");
+    $("goalsStat").textContent = total ? total + (total === 1 ? " goal" : " goals") + " from " + active.length + (active.length === 1 ? " goal getter" : " goal getters") : "";
     list.textContent = "";
-    if (!shown.length) {
+    if (!total) {
       var e = document.createElement("div"); e.className = "goals-empty";
-      e.textContent = "No shared goals yet. Tick \"Show my goal\" when you join and yours will appear here.";
+      e.textContent = "No goals yet. Yours will appear here when you join.";
       list.appendChild(e); return;
     }
-    var day = currentDay(now());
-    shown.forEach(function (p) {
-      var card = document.createElement("div"); card.className = "goal" + (me && me.slot === p.s ? " me" : "");
+    var day = currentDay(now()), markedMine = false;
+    function card(name, goal, meta, mine) {
+      var c = document.createElement("div"); c.className = "goal" + (mine ? " me" : "") + (name ? "" : " anon");
       var who = document.createElement("div"); who.className = "who";
-      var nm = document.createElement("strong"); nm.textContent = p.n + (me && me.slot === p.s ? " (you)" : "");
-      var meta = document.createElement("span");
-      meta.textContent = day >= 1 ? "lit " + litDays(p.s) + " of " + Math.min(day, CONFIG.DAYS) + " days" : "";
-      who.appendChild(nm); who.appendChild(meta);
-      var g = document.createElement("p"); g.textContent = p.g;
-      card.appendChild(who); card.appendChild(g); list.appendChild(card);
+      var nm = document.createElement("strong"); nm.textContent = (name || "Anonymous goal getter") + (mine ? " (you)" : "");
+      var m = document.createElement("span"); m.textContent = meta || "";
+      who.appendChild(nm); who.appendChild(m);
+      var g = document.createElement("p"); g.textContent = goal;
+      c.appendChild(who); c.appendChild(g); list.appendChild(c);
+    }
+    named.forEach(function (p) {
+      card(p.n, p.g, day >= 1 ? "lit " + litDays(p.s) + " of " + Math.min(day, CONFIG.DAYS) + " days" : "", !!(me && me.slot === p.s));
+    });
+    anon.forEach(function (g) {
+      var mine = !markedMine && !!(me && !me.showName && me.goal && me.goal === g);
+      if (mine) markedMine = true;
+      card("", g, "", mine);
     });
   }
   function setPanel(which) {
@@ -705,7 +736,7 @@
     renderMe();
   }
 
-  var lastMeKey = "";
+  var lastMeKey = "", msgDay = null;
   function renderMe() {
     var joinP = $("joinPanel"), meP = $("mePanel");
     $("heroJoin").textContent = me ? "Go to my check-in" : "Join the challenge";
@@ -713,11 +744,13 @@
     if (!me) { joinP.classList.remove("hidden"); meP.classList.add("hidden"); lastMeKey = ""; return; }
     joinP.classList.add("hidden"); meP.classList.remove("hidden");
     var day = currentDay(now()), done = day >= 1 && day <= CONFIG.DAYS && (st.checkins[day] || []).indexOf(me.slot) >= 0;
-    var key = day + "|" + done + "|" + me.slot + "|" + !!me.goalPublic;
+    if (msgDay !== null && msgDay !== day) setMsg($("ciMsg"), "");
+    msgDay = day;
+    var key = day + "|" + done + "|" + me.slot + "|" + !!me.showName;
     if (key === lastMeKey) return;
     lastMeKey = key;
     $("meName").textContent = me.nickname;
-    $("mePublic").checked = !!me.goalPublic;
+    $("mePublic").checked = !!me.showName;
     var title = $("ciTitle"), hint = $("ciHint"), form = $("ciForm"), doneEl = $("ciDone");
     form.classList.add("hidden"); doneEl.classList.add("hidden");
     if (day === 0) {
@@ -752,17 +785,17 @@
   $("joinForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var msg = $("joinMsg"), btn = $("joinBtn");
-    var nickname = $("nick").value.trim(), email = $("email").value.trim(), goal = $("goal").value.trim(), pub = $("goalPublic").checked;
+    var nickname = $("nick").value.trim(), email = $("email").value.trim(), goal = $("goal").value.trim(), showName = $("showName").checked;
     if (!nickname) return setMsg(msg, "Add a nickname.", "err");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setMsg(msg, "That email doesn't look right.", "err");
     if (!goal) return setMsg(msg, "Tell us the goal you're working towards.", "err");
     btn.disabled = true; btn.textContent = "Claiming your piece…"; setMsg(msg, "");
-    apiPost({ action: "join", nickname: nickname, email: email, goal: goal, goalPublic: pub }).then(function (r) {
+    apiPost({ action: "join", nickname: nickname, email: email, goal: goal, showName: showName }).then(function (r) {
       if (!r || !r.ok) { setMsg(msg, (r && r.message) || "Something went wrong. Try again.", "err"); return; }
-      saveMe({ email: email.toLowerCase(), code: r.code, slot: r.slot, nickname: r.nickname, goalPublic: !!r.goalPublic });
+      saveMe({ email: email.toLowerCase(), code: r.code, slot: r.slot, nickname: r.nickname, showName: !!r.showName, goal: goal });
       if (!st.participants.some(function (p) { return p.s === r.slot; })) {
-        var rec = { s: r.slot, n: r.nickname }; if (r.goalPublic) rec.g = goal;
-        setState(st.participants.concat([rec]), st.checkins);
+        var rec = { s: r.slot, n: r.nickname }; if (r.showName) rec.g = goal;
+        setState(st.participants.concat([rec]), st.checkins, r.showName ? null : (st.anon || []).concat([goal]));
       }
       $("wName").textContent = r.nickname;
       $("wCode").textContent = r.code;
@@ -785,7 +818,7 @@
     btn.disabled = true;
     apiPost({ action: "verify", email: email, code: code }).then(function (r) {
       if (!r || !r.ok) { setMsg(msg, (r && r.message) || "That email and code don't match.", "err"); return; }
-      saveMe({ email: email, code: code, slot: r.slot, nickname: r.nickname, goalPublic: !!r.goalPublic });
+      saveMe({ email: email, code: code, slot: r.slot, nickname: r.nickname, showName: !!r.showName, goal: r.goal || "" });
       selectedSlot = r.slot; lastMeKey = "";
       paint(); showInfo(); renderMe(); focusMine();
     }).catch(function () { setMsg(msg, NET_ERR, "err"); }).then(function () { btn.disabled = false; });
@@ -803,7 +836,7 @@
     btn.disabled = true; btn.textContent = "Lighting your piece…"; setMsg(msg, "");
     apiPost({ action: "checkin", email: me.email, code: me.code, note: $("ciNote").value.trim() }).then(function (r) {
       if (!r || !r.ok) {
-        if (r && (r.error === "auth" || r.error === "opted_out")) { saveMe(null); }
+        if (r && (r.error === "auth" || r.error === "opted_out" || r.error === "removed")) { saveMe(null); }
         setMsg(msg, (r && r.message) || "Something went wrong. Try again.", "err"); return;
       }
       var list = st.checkins[r.day] = st.checkins[r.day] || [];
@@ -821,10 +854,10 @@
   $("mePublic").addEventListener("change", function () {
     var box = this, want = box.checked, msg = $("prefMsg");
     box.disabled = true; setMsg(msg, "Saving…");
-    apiPost({ action: "prefs", email: me.email, code: me.code, goalPublic: want }).then(function (r) {
+    apiPost({ action: "prefs", email: me.email, code: me.code, showName: want }).then(function (r) {
       if (!r || !r.ok) { box.checked = !want; setMsg(msg, (r && r.message) || "Couldn't save. Try again.", "err"); return; }
-      me.goalPublic = !!r.goalPublic; saveMe(me);
-      setMsg(msg, want ? "Your goal now shows on the Goals tab." : "Your goal is private now.", "ok");
+      me.showName = !!r.showName; saveMe(me);
+      setMsg(msg, want ? "Your name now shows with your goal." : "Your goal now shows anonymously.", "ok");
       refresh();
     }).catch(function () { box.checked = !want; setMsg(msg, NET_ERR, "err"); })
       .then(function () { box.disabled = false; });
@@ -898,16 +931,57 @@
     $("bulbScroll").scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
+  // ===== TEST COPY: time machine =====
+  function buildTestBar() {
+    var bar = document.createElement("div");
+    bar.className = "testbar";
+    bar.innerHTML = '<b>Test copy.</b> Sign-ups and check-ins here go to the <b>Test</b> tabs in your Sheet, never the real challenge. Confirmation emails arrive marked [TEST].' +
+      '<div class="tb-row"><label>Pretend it is <select id="tbDay"></select></label>' +
+      '<label>at <select id="tbTime"><option value="9">9:00 AM</option><option value="18.5">6:30 PM</option><option value="23.95">11:57 PM</option></select> Central</label>' +
+      '<button type="button" id="tbGo">Go</button></div>' +
+      '<div class="tb-row"><span>Test clock: <span class="tb-now" id="tbNow"></span></span><button type="button" class="ghost" id="tbReset">Reset test data</button></div>';
+    var main = document.querySelector("main");
+    main.insertBefore(bar, main.firstChild);
+    var sel = $("tbDay");
+    function opt(v, t) { var o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); }
+    opt("pre", "Before the start (Sun, Dec 6)");
+    for (var d = 1; d <= CONFIG.DAYS; d++) opt(String(d), "Day " + d + " (" + tz(CONFIG.START_MS + (d - 1) * DAY_MS + 12 * 3600000, { weekday: "short", month: "short", day: "numeric", timeZone: "America/Chicago" }) + ")");
+    opt("post", "After the end");
+    sel.value = "1";
+    function go() {
+      var v = sel.value, h = Number($("tbTime").value), base;
+      if (v === "pre") base = CONFIG.START_MS - DAY_MS;
+      else if (v === "post") base = CONFIG.START_MS + CONFIG.DAYS * DAY_MS;
+      else base = CONFIG.START_MS + (Number(v) - 1) * DAY_MS;
+      offset = base + h * 3600000 - Date.now();
+      view = null; lastMeKey = ""; $("tabs").removeAttribute("data-key");
+      tick(); paint(); showInfo(); refresh();
+    }
+    $("tbGo").addEventListener("click", go);
+    var armed = false;
+    $("tbReset").addEventListener("click", function () {
+      var btn = this;
+      if (!armed) { armed = true; btn.textContent = "Tap again to erase all test data"; setTimeout(function () { armed = false; btn.textContent = "Reset test data"; }, 4000); return; }
+      armed = false; btn.disabled = true; btn.textContent = "Erasing…";
+      apiPost({ action: "testreset" }).then(function () {
+        saveMe(null); selectedSlot = null; $("welcome").classList.add("hidden"); setState([], {}, []); lastMeKey = "";
+        paint(); showInfo(); renderMe(); refresh();
+      }).catch(function () {}).then(function () { btn.disabled = false; btn.textContent = "Reset test data"; });
+    });
+    setInterval(function () { $("tbNow").textContent = tz(now(), { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", timeZone: "America/Chicago" }) + " Central"; }, 1000);
+    go();
+  }
+
   // ===== DATA LOOP =====
   function refresh() {
     return apiGet().then(function (r) {
       if (!r || !r.ok) return;
-      if (typeof r.now === "number" && !PREVIEW) offset = r.now - Date.now();
+      if (typeof r.now === "number" && !PREVIEW && !CONFIG.TEST) offset = r.now - Date.now();
       var parts = r.participants || [];
       if (me && !PREVIEW && !parts.some(function (p) { return p.s === me.slot; }) && lastJoinAt && Date.now() - lastJoinAt < 30000) {
         parts = parts.concat([{ s: me.slot, n: me.nickname }]); // server cache may lag a few seconds
       }
-      setState(parts, r.checkins);
+      setState(parts, r.checkins, r.anonGoals || []);
       lastMeKey = "";
       renderTabs(); paint(); showInfo(); renderMe();
     }).catch(function () { /* try again next cycle */ });
@@ -916,6 +990,7 @@
   $("joinForm").addEventListener("submit", function () { lastJoinAt = Date.now(); }, true);
 
   if (PREVIEW) { previewInit(); $("previewBanner").classList.remove("hidden"); }
+  if (CONFIG.TEST) buildTestBar();
   applyZoom();
   tick(); paint();
   refresh();
