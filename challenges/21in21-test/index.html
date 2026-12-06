@@ -257,14 +257,14 @@
     <ol>
       <li><span>1</span><div><b>Add your piece.</b> Pick a nickname and name the one goal you'll work on for 21 days. Your piece joins the bulb right away.</div></li>
       <li><span>2</span><div><b>Put in 21 minutes every day.</b> Updates and reminders are shared in the group chat, so join it from the button at the top.</div></li>
-      <li><span>3</span><div><b>Log your 21 minutes before midnight Central time.</b> Your piece lights up for that day. Once the clock runs out, that day closes.</div></li>
+      <li><span>3</span><div><b>Log your 21 minutes before midnight your time.</b> Your piece lights up for that day. Once the clock runs out, that day closes.</div></li>
     </ol>
   </section>
 </main>
 
 <div class="page-foot">
   <button type="button" class="optout-link" id="optoutOpen">Opt out</button>
-  <span>Dec 7 to Dec 27 · Central time</span>
+  <span>Dec 7 to Dec 27 · your local time</span>
 </div>
 
 <!-- OPT-OUT DIALOG -->
@@ -303,7 +303,7 @@
   // ===== SETTINGS =====
   var CONFIG = {
     API_URL: "https://script.google.com/macros/s/AKfycbxAQR31rYuZVPL8x_aLQuiI6yZ3XxI4a1sLz7UlBbP51qjlFKPmetzVmTfHnwTBOx7p/exec",   // Google Apps Script Web app URL
-    START_MS: Date.UTC(2026, 11, 7, 6), // Mon Dec 7, 2026, 12:00 AM Central time (UTC-6)
+    START_DATE: Date.UTC(2026, 11, 7),  // Day 1 = Mon Dec 7, starting at each person's own midnight
     DAYS: 21,
     MIN_PIECES: 10,                     // the bulb starts with this many pieces; every sign-up after that adds one
     TEST: true,                         // true only on the test copy of this page
@@ -327,10 +327,28 @@
 
   function $(id) { return document.getElementById(id); }
   function now() { return Date.now() + offset; }
+  // ===== TIME: every person's day runs midnight to midnight in their own time zone =====
+  function deviceTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Chicago"; } catch (e) { return "America/Chicago"; } }
+  function viewerTz() { return (me && me.tz) || deviceTz(); }
+  function cityOf(tzName) { return String(tzName).split("/").pop().replace(/_/g, " "); }
+  function parts(ms, tzName) {
+    var o = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: tzName, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(new Date(ms)).forEach(function (x) { o[x.type] = x.value; });
+    return { y: +o.year, m: +o.month, d: +o.day, h: (+o.hour) % 24, mi: +o.minute, s: +o.second };
+  }
+  function rawDay(ms, tzName) { var p = parts(ms, tzName); return Math.round((Date.UTC(p.y, p.m - 1, p.d) - CONFIG.START_DATE) / DAY_MS) + 1; }
+  function localMs(y, m, d, h, tzName) { // the moment it is h:00 on y-m-d in tzName
+    var guess = Date.UTC(y, m - 1, d, h);
+    var p = parts(guess, tzName);
+    var t = guess - (Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - guess);
+    p = parts(t, tzName); // second pass in case the offset differs at the answer
+    return guess - (Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - t);
+  }
+  function dayStart(n, tzName) { var dt = new Date(CONFIG.START_DATE + (n - 1) * DAY_MS); return localMs(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), 0, tzName); }
   function currentDay(t) {
-    if (t < CONFIG.START_MS) return 0;
-    var d = Math.floor((t - CONFIG.START_MS) / DAY_MS) + 1;
-    return d > CONFIG.DAYS ? CONFIG.DAYS + 1 : d;
+    var d = rawDay(t, viewerTz());
+    return d < 1 ? 0 : d > CONFIG.DAYS ? CONFIG.DAYS + 1 : d;
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function loadMe() { try { return JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { return null; } }
@@ -708,23 +726,17 @@
   function tick() {
     var t = now(), day = currentDay(t), label, digits, sub = "", pct = 0;
     if (day === 0) {
-      var ms = CONFIG.START_MS - t, s = Math.floor(ms / 1000);
+      var vtz = viewerTz(), ms = dayStart(1, vtz) - t, s = Math.max(0, Math.floor(ms / 1000));
       var dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
       label = "Challenge starts in";
       digits = dd + '<span class="u">d</span>' + pad(hh) + '<span class="u">h</span>' + pad(mm) + '<span class="u">m</span>' + pad(ss) + '<span class="u">s</span>';
-      sub = "Monday, Dec 7 · 12:00 AM Central time";
-      var local = tz(CONFIG.START_MS, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-      var central = tz(CONFIG.START_MS, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
-      if (local && central && local !== central) sub += " (" + local + " your time)";
+      sub = "Monday, Dec 7 at midnight your time (" + cityOf(vtz) + ")";
       pct = Math.max(0, Math.min(100, 100 - ms / (7 * DAY_MS) * 100));
     } else if (day <= CONFIG.DAYS) {
-      var end = CONFIG.START_MS + day * DAY_MS, left = Math.max(0, Math.floor((end - t) / 1000));
+      var end = dayStart(day + 1, viewerTz()), left = Math.max(0, Math.floor((end - t) / 1000));
       label = "Day " + day + " of " + CONFIG.DAYS + " · today's check-in closes in";
       digits = pad(Math.floor(left / 3600)) + '<span class="u">h</span>' + pad(Math.floor(left % 3600 / 60)) + '<span class="u">m</span>' + pad(left % 60) + '<span class="u">s</span>';
-      sub = "Closes at midnight Central time. A new day opens right after.";
-      var localEnd = tz(end, { hour: "numeric", minute: "2-digit" });
-      var centralEnd = tz(end, { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
-      if (localEnd && centralEnd && localEnd !== centralEnd) sub = "Closes at midnight Central time (" + localEnd + " your time).";
+      sub = "Closes at midnight your time (" + cityOf(viewerTz()) + "). A new day opens right after.";
       pct = 100 - (end - t) / DAY_MS * 100;
     } else {
       label = "The challenge is complete"; digits = CONFIG.DAYS + " / " + CONFIG.DAYS; sub = "Thank you for showing up."; pct = 100;
@@ -762,7 +774,7 @@
       hint.textContent = "Tap through the days above to see your piece across all " + CONFIG.DAYS + " days.";
     } else if (done) {
       title.textContent = "Day " + day + " is done";
-      hint.textContent = "Your piece is lit for today. Come back tomorrow, the next window opens at midnight Central time.";
+      hint.textContent = "Your piece is lit for today. Come back tomorrow, the next window opens at midnight your time.";
       doneEl.classList.remove("hidden");
     } else {
       title.textContent = "Day " + day + " check-in";
@@ -791,9 +803,9 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setMsg(msg, "That email doesn't look right.", "err");
     if (!goal) return setMsg(msg, "Tell us the goal you're working towards.", "err");
     btn.disabled = true; btn.textContent = "Claiming your piece…"; setMsg(msg, "");
-    apiPost({ action: "join", nickname: nickname, email: email, goal: goal, showName: showName }).then(function (r) {
+    apiPost({ action: "join", nickname: nickname, email: email, goal: goal, showName: showName, tz: deviceTz() }).then(function (r) {
       if (!r || !r.ok) { setMsg(msg, (r && r.message) || "Something went wrong. Try again.", "err"); return; }
-      saveMe({ email: email.toLowerCase(), code: r.code, slot: r.slot, nickname: r.nickname, showName: !!r.showName, goal: goal });
+      saveMe({ email: email.toLowerCase(), code: r.code, slot: r.slot, nickname: r.nickname, showName: !!r.showName, goal: goal, tz: r.tz || deviceTz() });
       if (!st.participants.some(function (p) { return p.s === r.slot; })) {
         var rec = { s: r.slot, n: r.nickname }; if (r.showName) rec.g = goal;
         setState(st.participants.concat([rec]), st.checkins, r.showName ? null : (st.anon || []).concat([goal]));
@@ -817,9 +829,9 @@
     var email = $("siEmail").value.trim().toLowerCase(), code = $("siCode").value.trim().toUpperCase();
     if (!email || !code) return setMsg(msg, "Enter your email and code.", "err");
     btn.disabled = true;
-    apiPost({ action: "verify", email: email, code: code }).then(function (r) {
+    apiPost({ action: "verify", email: email, code: code, tz: deviceTz() }).then(function (r) {
       if (!r || !r.ok) { setMsg(msg, (r && r.message) || "That email and code don't match.", "err"); return; }
-      saveMe({ email: email, code: code, slot: r.slot, nickname: r.nickname, showName: !!r.showName, goal: r.goal || "" });
+      saveMe({ email: email, code: code, slot: r.slot, nickname: r.nickname, showName: !!r.showName, goal: r.goal || "", tz: r.tz || deviceTz() });
       selectedSlot = r.slot; lastMeKey = "";
       paint(); showInfo(); renderMe(); focusMine();
     }).catch(function () { setMsg(msg, NET_ERR, "err"); }).then(function () { btn.disabled = false; });
@@ -938,7 +950,7 @@
     bar.className = "testbar";
     bar.innerHTML = '<b>Test copy.</b> Sign-ups and check-ins here go to the <b>Test</b> tabs in your Sheet, never the real challenge. Confirmation emails arrive marked [TEST].' +
       '<div class="tb-row"><label>Pretend it is <select id="tbDay"></select></label>' +
-      '<label>at <select id="tbTime"><option value="9">9:00 AM</option><option value="18.5">6:30 PM</option><option value="23.95">11:57 PM</option></select> Central time</label>' +
+      '<label>at <select id="tbTime"><option value="9">9:00 AM</option><option value="18.5">6:30 PM</option><option value="23.95">11:57 PM</option></select> your time</label>' +
       '<button type="button" id="tbGo">Go</button></div>' +
       '<div class="tb-row"><span>Test clock: <span class="tb-now" id="tbNow"></span></span><button type="button" class="ghost" id="tbReset">Reset test data</button></div>';
     var main = document.querySelector("main");
@@ -946,14 +958,15 @@
     var sel = $("tbDay");
     function opt(v, t) { var o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); }
     opt("pre", "Before the start (Sun, Dec 6)");
-    for (var d = 1; d <= CONFIG.DAYS; d++) opt(String(d), "Day " + d + " (" + tz(CONFIG.START_MS + (d - 1) * DAY_MS + 12 * 3600000, { weekday: "short", month: "short", day: "numeric", timeZone: "America/Chicago" }) + ")");
+    for (var d = 1; d <= CONFIG.DAYS; d++) opt(String(d), "Day " + d + " (" + tz(CONFIG.START_DATE + (d - 1) * DAY_MS + 12 * 3600000, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }) + ")");
     opt("post", "After the end");
     sel.value = "1";
     function go() {
       var v = sel.value, h = Number($("tbTime").value), base;
-      if (v === "pre") base = CONFIG.START_MS - DAY_MS;
-      else if (v === "post") base = CONFIG.START_MS + CONFIG.DAYS * DAY_MS;
-      else base = CONFIG.START_MS + (Number(v) - 1) * DAY_MS;
+      var vtz = viewerTz();
+      if (v === "pre") base = dayStart(0, vtz);
+      else if (v === "post") base = dayStart(CONFIG.DAYS + 1, vtz);
+      else base = dayStart(Number(v), vtz);
       offset = base + h * 3600000 - Date.now();
       view = null; lastMeKey = ""; $("tabs").removeAttribute("data-key");
       tick(); paint(); showInfo(); refresh();
@@ -969,7 +982,7 @@
         paint(); showInfo(); renderMe(); refresh();
       }).catch(function () {}).then(function () { btn.disabled = false; btn.textContent = "Reset test data"; });
     });
-    setInterval(function () { $("tbNow").textContent = tz(now(), { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", timeZone: "America/Chicago" }) + " Central time"; }, 1000);
+    setInterval(function () { $("tbNow").textContent = tz(now(), { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", timeZone: viewerTz() }) + " (" + cityOf(viewerTz()) + ")"; }, 1000);
     go();
   }
 
@@ -992,6 +1005,18 @@
 
   if (PREVIEW) { previewInit(); $("previewBanner").classList.remove("hidden"); }
   if (CONFIG.TEST) buildTestBar();
+  (function signInFromLink() {
+    var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    var u = q.get("u"), k = q.get("k");
+    if (!u || !k) return;
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    apiPost({ action: "verify", email: u, code: k, tz: deviceTz() }).then(function (r) {
+      if (!r || !r.ok) return;
+      saveMe({ email: String(u).toLowerCase(), code: String(k).toUpperCase(), slot: r.slot, nickname: r.nickname, showName: !!r.showName, goal: r.goal || "", tz: r.tz || deviceTz() });
+      selectedSlot = r.slot; lastMeKey = ""; view = null; $("tabs").removeAttribute("data-key");
+      tick(); paint(); showInfo(); renderMe();
+    }).catch(function () {});
+  })();
   applyZoom();
   tick(); paint();
   refresh();
